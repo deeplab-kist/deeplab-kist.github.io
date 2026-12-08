@@ -39,8 +39,8 @@ import researchAbc from '../imports/research-abc.jpg'
 import researchDryAnodeMap from '../imports/research-dry-anode-map.jpg'
 import researchDryAdditive from '../imports/research-dry-additive.jpg'
 import schematicAbcDry from '../imports/schematic-abc-dry.svg'
-import schematicDryQuantification from '../imports/schematic-dry-quantification.svg'
-import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
+import detailDigitalTwin from '../imports/detail-digital-twin.jpg'
+import detailDemSimulation from '../imports/detail-dem-simulation.jpg'
 import detailPtcPrimer from '../imports/detail-ptc-primer.jpg'
 import detailConductiveAdditives from '../imports/detail-conductive-additives.webp'
 import detailDispersantCbd from '../imports/detail-dispersant-cbd.webp'
@@ -365,7 +365,6 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       "PVDF needs toxic NMP and faces tightening PFAS regulation. We design fluorine-free binders — organosilicon, siloxane-hybrid and TPU-based systems — for high-nickel, LCO and LFP cathodes. Slurry properties, coatability and cell performance can reach the PVDF level; adhesion is what we are improving now.",
     ],
     details: [
-      "Organic–inorganic crosslinked binders",
       "PFAS-free strategies for Ni-rich cathodes",
       "TPU binders for LFP electrodes",
     ],
@@ -373,7 +372,6 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     color: '#2a5fc4',
     lead: 'Fluorine-free binders to replace PVDF, developed from the molecule to the real manufacturing process.',
     summary: [
-      'Organosilicon and organic–inorganic crosslinked binders',
       'PFAS-free strategies for Ni-rich cathodes',
       'TPU-based binders for LFP electrodes',
       'Thermoset and thermoplastic binders compared with PVDF from solution to slurry, electrode and cell',
@@ -386,7 +384,6 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     figures: [
       { src: detailBinderVsPvdf, title: 'Fluorine-free vs. PVDF binders', caption: 'With fluorine-free binders, slurry properties (solid content), coatability and cell performance can reach the PVDF level, while adhesion still needs improvement.' },
       { src: detailBinderProcess, title: 'Binder development that considers electrode manufacturing', caption: 'Beyond modifying basic binder properties, performance has to be improved at the intermediate stages (slurry, electrode) and verified in the real manufacturing process (ChemSusChem, 2026).' },
-      { src: pubAfm2024Fig1, title: 'Organic–inorganic crosslinked binder', caption: 'Siloxane-based fluorine-free binder (SNH): hydrogen bonding and thermal curing build a crosslinked network around Ni-rich cathode particles and MWCNTs. Figure 1 of the paper (Advanced Functional Materials, 2024).' },
     ],
     related: ['thick-slurry', 'high-density', 'conductive-additives', 'cbd-homogeneity'],
     publicationIds: ['p4', 'p6', 'p13'],
@@ -413,10 +410,17 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'Particle-scale (DEM) simulation of mixing, kneading and calendering',
       'Linked with the process database and AI toward automated manufacturing',
     ],
-    moreDescription: [
-      'Each simulation is tied to measured data: microstructures are reconstructed from our own electrodes, and process settings come from the quantified intermediates. This lets us test a new composition or process window virtually and fabricate only the most promising ones.',
+    moreDescription: [],
+    inDetail: [
+      { heading: 'Digital twin', text: 'Wet and dry processing lead to different internal structures in thick electrodes. We examine electrodes of 8 mAh cm⁻² experimentally and build 3D digital twins of their top and bottom regions. The models quantify the distribution of the carbon–binder domain (CBD), electrical conductivity and Li⁺ diffusion. In this comparison, the CBD is more evenly distributed in the dry electrode, with a smaller difference between top and bottom.' },
+      { heading: 'DEM: challenge', text: 'Powder mixing is the first step of the dry process. It sets how well the active material, conductive additive and binder are dispersed, which in turn governs PTFE fibrillation and the CBD structure in later steps. How composition and mixing conditions affect the behavior of the powder is still not well understood.' },
+      { heading: 'DEM: approach', text: 'We use discrete element method (DEM) simulations to follow the interactions between particles during dry mixing. The model is calibrated with powder flowability measured in shear cell tests. Tracking the particle contact network and the mixing index over time lets us evaluate flow and dispersion, and derive the optimal mixing conditions.' },
+      { heading: 'DEM: result', text: 'The predicted conditions correlate strongly with the measured conductivity and homogeneity of real powder mixtures. They also lead to uniform PTFE fibrillation and a sound electrode structure, and electrochemical tests support the link between process, structure and performance. The result is a predictive framework for optimizing dry mixing when new powders are introduced.' },
     ],
-    figures: [{ src: schematicDigitalTwin, caption: 'Digital-twin workflow (schematic): measured data → 3D microstructure → transport analysis → prediction.' }],
+    figures: [
+      { src: detailDigitalTwin, title: 'Digital twins of wet- and dry-processed thick electrodes', caption: 'Wet- and dry-processed electrodes (8 mAh cm⁻²) compared by experiment (left) and digital twin-based 3D modeling (right): CBD distribution, electrical conductivity and resistance, and Li⁺ diffusion.' },
+      { src: detailDemSimulation, title: 'DEM simulation of dry powder mixing', caption: 'DEM simulation of the mixing step, calibrated with experimental data. The Lacey mixing index and the relative standard deviation (RSD) show how evenly the powder is mixed over time (AM: active material, CA: conductive additive, B: binder, Ref.: reference, ABC: ABC composite).' },
+    ],
     related: ['dry-electrode', 'thick-slurry', 'conductive-additives', 'dry-quantification'],
     publicationIds: [],
   },
@@ -442,11 +446,15 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'Compatible with thick dry electrodes',
       'Cell-level safety evaluation within the national SAFE program',
     ],
-    moreDescription: [
-      'The primer layer conducts normally during operation, but its resistance rises sharply as the cell heats up, interrupting current before a runaway reaction can start. Because it sits between the current collector and the electrode, it adds safety without changing the electrode itself.',
+    moreDescription: [],
+    inDetail: [
+      { heading: 'Challenge', text: 'Thermal runaway remains a key barrier to high-energy lithium-ion batteries. When a cell overheats, the current still flowing through it generates additional heat. The current has to be interrupted early, before the separator melts, and without giving up the performance of thick dry electrodes.' },
+      { heading: 'Approach', text: 'We develop primer foils with a positive temperature coefficient (PTC), meaning that their resistance rises with temperature. The primer layer combines a low percolation threshold with a PTC mechanism driven by thermal expansion. It conducts well during normal operation, but at elevated temperatures the conductive network is disrupted and the resistance increases sharply. We blend polymers with distinct properties to balance room-temperature performance and high-temperature safety.' },
+      { heading: 'Result', text: 'The primer foil interrupts current below 130 °C, before the separator melts, and suppresses additional heat generation while preserving thick dry-electrode performance. Because the layer sits between the current collector and the electrode, it builds safety into the cell without modifying the electrode itself.' },
     ],
-    inDetail: [], // left blank for now
-    figures: [{ src: detailPtcPrimer, title: 'PTC primer foil strategy for suppressing thermal runaway', caption: '' }],
+    figures: [
+      { src: detailPtcPrimer, title: 'PTC primer foil strategy for suppressing thermal runaway', caption: 'Development of thermal runaway (left) and design strategy for the PTC primer foil (right), based on a low percolation threshold, thermal expansion and polymer blending. Includes material from H. Li et al., Small 2021, 17, 2103679.' },
+    ],
     related: ['dry-electrode', 'thick-slurry'],
     publicationIds: [],
   },
@@ -551,8 +559,13 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       'Kneading torque and rheology as a measure of PTFE fibrillation',
       'Granule and film properties linked back to the process settings',
     ],
-    moreDescription: ['Too little fibrillation leaves a weak film; too much damages the fibrils. Measuring each intermediate shows where the process window lies, and provides the data for simulation and AI.'],
-    figures: [{ src: schematicDryQuantification, caption: 'Intermediates of the dry process and what is measured at each step (schematic).' }],
+    moreDescription: [],
+    inDetail: [
+      { heading: 'Challenge', text: 'Dry processing makes electrodes without solvent and is particularly attractive for thick, high-energy-density electrodes. Its binder, polytetrafluoroethylene (PTFE), is drawn into fine fibrils during processing, and this fibrillation shapes the electrode microstructure. Even so, fibrillation has mostly been described qualitatively, and quantitative understanding remains limited.' },
+      { heading: 'Approach', text: 'We measure the electrode dough under large amplitude oscillatory shear (LAOS) and interpret the response with the sequence of physical processes (SPP) method. This shows how the internal structure evolves as PTFE fibrillates. Comparing doughs with and without conductive additives separates the contribution of each component. We then follow the same trends into the powder obtained after grinding and the mechanical properties of the electrode.' },
+      { heading: 'Result', text: 'The degree of fibrillation can be expressed as numbers that are comparable between electrodes, and related to electrochemical performance. Linking component interactions, structure and performance in this way provides a basis for process control and predictive optimization of dry electrodes.' },
+    ],
+    figures: [], // to be added
     related: ['dry-electrode', 'abc-composite', 'digital-twin'],
     publicationIds: ['p2'],
   },
@@ -573,9 +586,15 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       'AG and NG layers roll-milled separately, then joined into one 170 µm double layer',
       'Wettability, pore structure, scratch and peel strength measured for each layer',
     ],
-    moreDescription: ['A thick anode has to take in lithium quickly at the surface and stay attached to the copper foil underneath. A single uniform layer has to compromise between the two, so we design the layers separately and join them into one dry electrode.'],
-    inDetail: [], // left blank for now
-    figures: [{ src: detailDryAnode, title: 'Double-layer strategy for dry-processed anodes', caption: '' }],
+    moreDescription: [],
+    inDetail: [
+      { heading: 'Challenge', text: 'High energy density calls for thick electrodes, and dry processing is well suited to making them because there is no solvent to carry the binder toward the surface. Graphite, however, has slow kinetics during charging. The thicker the anode, the harder it is for lithium ions to travel through it, which limits fast charging. The porosity and tortuosity of the electrode therefore have to be controlled.' },
+      { heading: 'Approach', text: 'The upper part of the anode needs open pores for ion transport, while the lower part has to overcome the weak adhesion of dry electrodes. We choose a suitable graphite for each layer. Artificial graphite (AG) and natural graphite (NG) are roll-milled into separate films and then stacked into one double-layer electrode.' },
+      { heading: 'Result', text: 'The double layer provides higher porosity at the top and mechanical integrity at the bottom. It shows better fast-charging performance than a single-layer electrode of the same composition, in which the two graphites are simply blended.' },
+    ],
+    figures: [
+      { src: detailDryAnode, title: 'Double-layer strategy for dry-processed anodes', caption: 'Porosity gradient for fast charging and strong adhesion at the Cu interface: process design, electrode structure, and characterization of the top and bottom layers (AG: artificial graphite, NG: natural graphite).' },
+    ],
     related: ['dry-electrode', 'dry-quantification', 'dry-additive'],
     publicationIds: [],
   },
