@@ -568,15 +568,15 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     details: ['Powder', 'Dough', 'Granule', 'Film'],
     lead: 'Every dry-process intermediate is measured, so that the process can be reproduced and scaled.',
     summary: [
-      'Powder flow and mixing state before kneading',
-      'Kneading torque and rheology as a measure of PTFE fibrillation',
-      'Granule and film properties linked back to the process settings',
+      'Particle distribution by SEM and elemental mapping',
+      'Dough rheology (LAOS–SPP) as a measure of PTFE fibrillation',
+      'Granule, mechanical and electrochemical properties linked back to the process settings',
     ],
     moreDescription: [],
     inDetail: [
-      { heading: 'Challenge', text: 'Dry processing makes electrodes without solvent and is particularly attractive for thick, high-energy-density electrodes. Its binder, polytetrafluoroethylene (PTFE), is drawn into fine fibrils during processing, and this fibrillation shapes the electrode microstructure. Even so, fibrillation has mostly been described qualitatively, and quantitative understanding remains limited.' },
-      { heading: 'Approach', text: 'We measure the electrode dough under large amplitude oscillatory shear (LAOS) and interpret the response with the sequence of physical processes (SPP) method. This shows how the internal structure evolves as PTFE fibrillates. Comparing doughs with and without conductive additives separates the contribution of each component. We then follow the same trends into the powder obtained after grinding and the mechanical properties of the electrode.' },
-      { heading: 'Result', text: 'The degree of fibrillation can be expressed as numbers that are comparable between electrodes, and related to electrochemical performance. Linking component interactions, structure and performance in this way provides a basis for process control and predictive optimization of dry electrodes.' },
+      { heading: 'Challenge', text: 'Dry processing is an attractive way to make thick electrodes for lithium-ion batteries. During kneading, the polytetrafluoroethylene (PTFE) binder is drawn into fibrils, forming a network that connects the particles and shapes the final electrode microstructure. This fibrillation is hard to evaluate. Microscopy shows only a small local area, so fibrillation states from different processing conditions are difficult to compare in numbers.' },
+      { heading: 'Approach', text: 'We follow the effect of PTFE fibrillation through each step of the process. For the dough, large amplitude oscillatory shear (LAOS) measurements, interpreted with the sequence of physical processes (SPP) method, are used to find quantitative indicators of how the PTFE network develops. Comparing doughs with and without conductive additives separates the contribution of each component. Electron microscopy (SEM) and elemental mapping show how the particles are distributed. For the granules obtained after grinding, particle image analysis and powder shear tests give their size, shape and flow behavior. Mechanical and electrochemical tests then show how these differences carry over to the finished electrode.' },
+      { heading: 'Outlook', text: 'By comparing these measurements across the process, we aim to establish quantitative relationships among processing conditions, the fibril network, powder behavior and electrode performance. These relationships can provide a basis for checking process consistency and for selecting conditions that improve dry electrodes.' },
     ],
     figures: [], // to be added
     related: ['dry-electrode', 'abc-composite', 'digital-twin'],
