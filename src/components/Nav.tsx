@@ -18,7 +18,7 @@ const NAV_LINKS = [
   { label: 'Research', href: '/research', dropdown: RESEARCH_DROPDOWN },
   { label: 'Our Team', href: '/team', dropdown: TEAM_DROPDOWN },
   { label: 'Publications', href: '/publications' },
-  { label: 'Gallery', href: '/news' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
 ]
 

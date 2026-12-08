@@ -82,7 +82,7 @@ export default function NewsDetail() {
       <section className="py-14 md:py-24 bg-white">
         <div className="max-w-screen-md mx-auto px-6 lg:px-10 text-center">
           <p className="text-gray-500 mb-6">This news item could not be found.</p>
-          <Link to="/news" className="text-[#003087] font-semibold hover:underline">
+          <Link to="/gallery" className="text-[#003087] font-semibold hover:underline">
             ← Back to Gallery
           </Link>
         </div>
@@ -96,7 +96,7 @@ export default function NewsDetail() {
     <section className="py-10 md:py-16 bg-white">
       <div className="max-w-screen-md mx-auto px-6 lg:px-10">
         <Link
-          to="/news"
+          to="/gallery"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-[#003087] transition-colors duration-150 mb-8"
         >
           ← Back to Gallery
@@ -129,7 +129,7 @@ export default function NewsDetail() {
 
         <div className="mt-9 md:mt-14 pt-8 border-t border-gray-100 flex items-center justify-between text-sm font-medium">
           {prevItem ? (
-            <Link to={`/news/${prevItem.slug}`} className="text-[#003087] hover:underline">
+            <Link to={`/gallery/${prevItem.slug}`} className="text-[#003087] hover:underline">
               ← Previous
             </Link>
           ) : (
@@ -137,7 +137,7 @@ export default function NewsDetail() {
           )}
 
           {nextItem ? (
-            <Link to={`/news/${nextItem.slug}`} className="text-[#003087] hover:underline">
+            <Link to={`/gallery/${nextItem.slug}`} className="text-[#003087] hover:underline">
               Next →
             </Link>
           ) : (

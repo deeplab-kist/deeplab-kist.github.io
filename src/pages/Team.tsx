@@ -29,7 +29,7 @@ import leeJinyPhoto from '../imports/team-lee-jiny.jpg'
 
 const PI_DATA = {
   name: 'Jung-Keun Yoo, Ph.D.',
-  title: 'Principal Investigator / 책임연구원',
+  title: 'Principal Researcher / 책임연구원',
   affiliation: 'Korea Institute of Science and Technology (KIST)',
   division: 'Energy Storage Research Center',
   photo: piPhoto,
@@ -37,7 +37,7 @@ const PI_DATA = {
   googleScholar: 'https://scholar.google.com/citations?user=tZx98QoAAAAJ&hl=ko&oi=ao',
   orcid: 'https://orcid.org/0000-0002-9693-649X',
   bio: [
-    'Dr. Jung-Keun Yoo is a Principal Investigator at the Energy Storage Research Center, Korea Institute of Science and Technology (KIST).',
+    'Dr. Jung-Keun Yoo is a Principal Researcher at the Energy Storage Research Center, Korea Institute of Science and Technology (KIST).',
     'He received his B.S. in Metallurgical Systems Engineering from Yonsei University (2009), and his M.S. and Ph.D. in Materials Science and Engineering from KAIST (2011, 2015) under Prof. Yeon-Sik Jung and Prof. Kisuk Kang.',
     'Following his doctorate, he worked at LG Chem Battery Division (2015–2017) as a Senior Researcher responsible for conductive additive and binder development, and subsequently at the Korea Institute of Materials Science (KIMS, 2017–2024) as a Principal Researcher.',
     'His research currently focuses on dry/wet thick electrode processing, digital twin simulation, and fluorine-free binder development for next-generation energy storage systems.',
@@ -47,10 +47,11 @@ const PI_DATA = {
     { period: '2009.09 – 2011.08', degree: 'M.S. Materials Science & Engineering', institution: 'KAIST' },
     { period: '2011.09 – 2015.02', degree: 'Ph.D. Materials Science & Engineering', institution: 'KAIST' },
   ],
+  // newest first
   awards: [
+    { text: 'Technology Transfer — Binder Technology for Lithium-Ion Batteries', year: '2023' },
     { text: 'Minister Award, Ministry of Science and ICT', year: '2022' },
     { text: 'Chairman Award, National Research Council of Science & Technology (NST)', year: '2021' },
-    { text: 'Technology Transfer — Binder Technology for Lithium-Ion Batteries', year: '2023' },
     { text: 'Technology Transfer — Carbon Nanotube (CNT) Conductive Additive Technology', year: '2021' },
   ],
   interests: [
@@ -76,7 +77,8 @@ interface Member {
   role: string
   photo?: string
   research?: string
-  email?: string
+  /** KIST mail id only (the part before the @), so no full address sits in the page for spam bots */
+  emailId?: string
   /** Alumni only: current position */
   job?: string
   /** Optional profile links — shown as small icons under the card, only the ones given */
@@ -91,27 +93,27 @@ interface MemberLinks {
 }
 
 const POSTDOC: Member[] = [
-  { nameKo: '신우현', nameEn: 'Woohyeon Shin', role: 'Postdoctoral Researcher', photo: shinWoohyeonPhoto, research: 'Digital Twin & Simulation', email: 'whshin@kist.re.kr' },
-  { nameKo: '권다솔', nameEn: 'Da-Sol Kwon', role: 'Postdoctoral Researcher', photo: kwonDasolPhoto, research: 'Wet Electrode Cathode', email: 'kdasol@kist.re.kr', links: { scholar: 'https://scholar.google.com/citations?user=2Ca9o5YAAAAJ&hl=ko' } },
+  { nameKo: '신우현', nameEn: 'Woohyeon Shin', role: 'Postdoctoral Researcher', photo: shinWoohyeonPhoto, research: 'Digital Twin & Simulation', emailId: 'whshin' },
+  { nameKo: '권다솔', nameEn: 'Da-Sol Kwon', role: 'Postdoctoral Researcher', photo: kwonDasolPhoto, research: 'Wet Electrode Cathode', emailId: 'kdasol', links: { scholar: 'https://scholar.google.com/citations?user=2Ca9o5YAAAAJ&hl=ko' } },
 ]
 
 const PHD_INTEGRATED: Member[] = [
-  { nameKo: '박준규', nameEn: 'Jun Kyu Park', role: 'Ph.D. Student', photo: parkJunkyuPhoto, research: 'Wet Electrode Cathode', email: 'pjk6837@kist.re.kr' },
-  { nameKo: '우지원', nameEn: 'Jiwon Woo', role: 'Integrated M.S./Ph.D. Student', photo: wooJiwonPhoto, research: 'Dry Electrode Cathode', email: 'jwwoo@kist.re.kr' },
+  { nameKo: '박준규', nameEn: 'Jun Kyu Park', role: 'Ph.D. Student', photo: parkJunkyuPhoto, research: 'Wet Electrode Cathode', emailId: 'pjk6837' },
+  { nameKo: '우지원', nameEn: 'Jiwon Woo', role: 'Integrated M.S./Ph.D. Student', photo: wooJiwonPhoto, research: 'Dry Electrode Cathode', emailId: 'jwwoo' },
 ]
 
 const RESEARCH_INTERN: Member[] = [
-  { nameKo: '신유영', nameEn: 'Yuyeong Shin', role: 'Research Intern', photo: shinYuyeongPhoto, research: 'Dry Electrode Cathode', email: 'youyeong.shin@kist.re.kr' },
-  { nameKo: '김성래', nameEn: 'Seongrae Kim', role: 'Research Intern', photo: kimSeongraePhoto, research: 'Wet Electrode Cathode', email: '0926353@kist.re.kr' },
-  { nameKo: '조지백', nameEn: 'Jiback Cho', role: 'Research Intern', photo: choJibackPhoto, research: 'Dry Electrode Cathode', email: 'zeebaek@kist.re.kr' },
+  { nameKo: '신유영', nameEn: 'Yuyeong Shin', role: 'Research Intern', photo: shinYuyeongPhoto, research: 'Dry Electrode Cathode', emailId: 'youyeong.shin' },
+  { nameKo: '김성래', nameEn: 'Seongrae Kim', role: 'Research Intern', photo: kimSeongraePhoto, research: 'Wet Electrode Cathode', emailId: '0926353' },
+  { nameKo: '조지백', nameEn: 'Jiback Cho', role: 'Research Intern', photo: choJibackPhoto, research: 'Dry Electrode Cathode', emailId: 'zeebaek' },
 ]
 
 const MASTERS_STUDENTS: Member[] = [
-  { nameKo: '정현지', nameEn: 'Hyeon Ji Jeong', role: "Master's Student", photo: jeongHyunjiPhoto, research: 'LFP Dry Electrode Cathode', email: '125027@kist.re.kr' },
-  { nameKo: '이상원', nameEn: 'Sangwon Lee', role: "Master's Student", photo: leeSangwonPhoto, research: 'Dry Electrode Anode', email: 'sangwon00@kist.re.kr' },
-  { nameKo: '양준혁', nameEn: 'Junhyeok Yang', role: "Master's Student", photo: yangJunhyeokPhoto, research: 'Primer Foil & Current Collector', email: 'yangjh9812@kist.re.kr' },
-  { nameKo: '이민수', nameEn: 'Min Soo Lee', role: "Master's Student", photo: leeMinsooPhoto, research: 'Wet Electrode Cathode', email: 'mslee@kist.re.kr' },
-  { nameKo: '송한빈', nameEn: 'Han Bin Song', role: "Master's Student", photo: songHanbinPhoto, research: 'Dry Electrode Cathode', email: 'hbsong7905@kist.re.kr' },
+  { nameKo: '정현지', nameEn: 'Hyeon Ji Jeong', role: "Master's Student", photo: jeongHyunjiPhoto, research: 'LFP Dry Electrode Cathode', emailId: '125027' },
+  { nameKo: '이상원', nameEn: 'Sangwon Lee', role: "Master's Student", photo: leeSangwonPhoto, research: 'Dry Electrode Anode', emailId: 'sangwon00' },
+  { nameKo: '양준혁', nameEn: 'Junhyeok Yang', role: "Master's Student", photo: yangJunhyeokPhoto, research: 'Primer Foil & Current Collector', emailId: 'yangjh9812' },
+  { nameKo: '이민수', nameEn: 'Minsoo Lee', role: "Master's Student", photo: leeMinsooPhoto, research: 'Wet Electrode Cathode', emailId: 'mslee' },
+  { nameKo: '송한빈', nameEn: 'Han Bin Song', role: "Master's Student", photo: songHanbinPhoto, research: 'Dry Electrode Cathode', emailId: 'hbsong7905' },
 ]
 
 // Alumni "role" doubles as the degree label shown on the card (e.g. "M.S. Graduate").
@@ -121,7 +123,7 @@ const ALUMNI_GRAD_POSTDOC: Member[] = [
   { nameKo: '이진이', nameEn: 'Jiny Lee', role: 'M.S. Graduate', photo: leeJinyPhoto, research: 'LFP Cathode' },
   { nameKo: '정예지', nameEn: 'Yea-Ji Jeong', role: 'M.S. Graduate', photo: jeongYejiPhoto, research: 'Cathode Dispersant / Binder', job: 'LG Energy Solution' },
   { nameKo: '전원용', nameEn: 'Won-Yong Jeon', role: 'M.S. Graduate', photo: jeonWonyongPhoto, research: 'Cathode Conductive Additive / High-Solids Slurry', job: 'LG Energy Solution' },
-  { nameKo: '김한민', nameEn: 'Han-Min Kim', role: 'M.S. Graduate', photo: kimHanminPhoto, research: 'Composites / Dry Process', job: 'Solvay, Syensqo' },
+  { nameKo: '김한민', nameEn: 'Han-Min Kim', role: 'M.S. Graduate', photo: kimHanminPhoto, research: 'Composites / Dry Process', job: 'Syensqo' },
   { nameKo: '유병일', nameEn: 'Byeong-Il Yoo', role: 'M.S. Graduate', photo: yooByeongilPhoto, research: 'Anode Conductive Additive / Binder', job: 'Samsung SDI' },
 ]
 
@@ -212,6 +214,9 @@ function PhotoPlaceholder({ size }: { size: 'pi' | 'member' }) {
   )
 }
 
+// Put together only when someone clicks
+const kistAddress = (id: string) => [id, 'kist.re.kr'].join(String.fromCharCode(64))
+
 function MemberCard({ member }: { member: Member }) {
   return (
     <div className="bg-white rounded-xl border border-gray-100 p-4 md:p-6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3">
@@ -243,13 +248,15 @@ function MemberCard({ member }: { member: Member }) {
 
       {/* Email */}
       <div className="text-center">
-        {member.email ? (
-          <a
-            href={`mailto:${member.email}`}
-            className="text-[11px] text-gray-500 hover:text-[#003087] hover:underline break-all"
+        {member.emailId ? (
+          <button
+            type="button"
+            onClick={() => { window.location.href = `mailto:${kistAddress(member.emailId!)}` }}
+            title="Click to write an email"
+            className="text-[11px] text-gray-500 hover:text-[#003087] hover:underline break-words cursor-pointer"
           >
-            {member.email}
-          </a>
+            {member.emailId} [at] kist.re.kr
+          </button>
         ) : (
           <span className="text-[10.5px] text-gray-300">—</span>
         )}

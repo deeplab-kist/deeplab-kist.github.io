@@ -326,8 +326,8 @@ function PiAndStats() {
   )
 }
 
-// ── Latest News (Gallery teaser) ───────────────────────────────────────────────
-function LatestNews() {
+// ── Gallery teaser ───────────────────────────────────────────────
+function LatestGallery() {
   const { ref, visible } = useFadeIn()
   const latest = NEWS.slice(0, 3)
 
@@ -341,11 +341,11 @@ function LatestNews() {
       >
         <div className="flex items-end justify-between mb-8 md:mb-12">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Lab News</p>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Latest News</h2>
+            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Gallery</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Latest from the Lab</h2>
           </div>
           <Link
-            to="/news"
+            to="/gallery"
             className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-[#003087] hover:gap-3 transition-all duration-200"
           >
             View Gallery
@@ -362,7 +362,7 @@ function LatestNews() {
             return (
               <Link
                 key={item.id}
-                to={`/news/${item.slug}`}
+                to={`/gallery/${item.slug}`}
                 className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col w-[80%] shrink-0 snap-start md:w-auto"
               >
                 <div className="relative h-44 md:h-56 bg-gray-100 overflow-hidden">
@@ -406,7 +406,7 @@ function LatestNews() {
         </div>
 
         <div className="md:hidden text-center mt-8">
-          <Link to="/news" className="text-sm font-medium text-[#003087]">View Gallery →</Link>
+          <Link to="/gallery" className="text-sm font-medium text-[#003087]">View Gallery →</Link>
         </div>
       </div>
     </section>
@@ -593,114 +593,9 @@ function FeaturedPublications() {
             )
           })}
         </div>
-      </div>
-    </section>
-  )
-}
 
-// ── Publication List by Year ───────────────────────────────────────────────────
-function PublicationsByYear() {
-  const { ref, visible } = useFadeIn()
-  // Teaser for the home page — most recent 3 years only; the full archive lives on /publications.
-  const years = [...new Set(PUBLICATIONS.map((p) => p.year))].sort((a, b) => b - a).slice(0, 3)
-
-  return (
-    <section style={{ backgroundColor: '#F8F9FA' }} className="py-14 md:py-24">
-      <div
-        ref={ref}
-        className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${
-          visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-        }`}
-      >
-        <div className="flex items-end justify-between mb-8 md:mb-12">
-          <div>
-            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Archive</p>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Publications by Year</h2>
-          </div>
-        </div>
-
-        <div className="space-y-12">
-          {years.map((year) => {
-            const pubs = PUBLICATIONS.filter((p) => p.year === year)
-            if (!pubs.length) return null
-            return (
-              <div key={year}>
-                <div className="flex items-center gap-4 mb-5">
-                  <h3 className="text-2xl font-bold text-[#003087]">{year}</h3>
-                  <div className="flex-1 h-px bg-gray-200" />
-                </div>
-                <div className="space-y-3">
-                  {pubs.map((pub) => (
-                    <a
-                      key={pub.id}
-                      href={pub.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-100 hover:border-[#003087]/20 hover:shadow-md transition-all duration-200"
-                    >
-                      {/* Journal thumbnail */}
-                      <div className="w-12 h-14 rounded overflow-hidden flex-shrink-0 bg-gray-100 flex items-center justify-center">
-                        {pub.coverImage ? (
-                          <img src={pub.coverImage} alt={pub.journal} className="w-full h-full object-cover" />
-                        ) : (
-                          <span className="text-[8px] font-medium text-[#003087]/30 uppercase text-center leading-tight px-0.5">Cover</span>
-                        )}
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <h4 className="text-sm font-semibold text-gray-900 group-hover:text-[#003087] transition-colors duration-150 leading-snug mb-1">
-                          {pub.title}
-                        </h4>
-                        <p className="text-xs text-gray-500 mb-1.5"><Authors text={pub.authors} /></p>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-xs italic text-gray-500">{pub.journal}</span>
-                          {pub.volume && (
-                            <>
-                              <span className="text-gray-300">·</span>
-                              <span className="text-xs text-gray-400">{pub.volume}</span>
-                            </>
-                          )}
-                          {pub.isCorresponding && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded border border-[#003087]/30 text-[#003087] font-medium">
-                              Corresponding Author
-                            </span>
-                          )}
-                          {pub.impactFactor && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 font-medium">
-                              IF {pub.impactFactor}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Arrow */}
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 18 18"
-                        fill="none"
-                        className="flex-shrink-0 mt-0.5 text-gray-300 group-hover:text-[#003087] transition-all duration-200 group-hover:translate-x-0.5"
-                      >
-                        <path d="M3 9h12M11 5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
-        </div>
-
-        <div className="mt-8 md:mt-12 text-center">
-          <Link
-            to="/publications"
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#003087] text-white text-sm font-semibold rounded hover:bg-[#001f5a] transition-all duration-200"
-          >
-            View All Publications
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
+        <div className="md:hidden text-center mt-8">
+          <Link to="/publications" className="text-sm font-medium text-[#003087]">View All →</Link>
         </div>
       </div>
     </section>
@@ -719,10 +614,9 @@ export default function Home() {
       <HeroSlider />
       <WelcomeSection />
       <PiAndStats />
-      <LatestNews />
+      <LatestGallery />
       <WorkWithUs />
       <FeaturedPublications />
-      <PublicationsByYear />
     </>
   )
 }

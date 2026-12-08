@@ -46,15 +46,15 @@ function RecruitmentBanner() {
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Open Positions</p>
             <h2 className="text-2xl md:text-3xl font-bold text-[#1a1f2e] mb-4">We Are Recruiting</h2>
             <p className="text-[#1a1f2e]/70 leading-relaxed mb-5 text-[15px]">
-              We are looking for motivated students and postdoctoral researchers to join our group.
-              Backgrounds in materials science, chemical engineering, electrochemistry, or computational
-              modeling are welcome.
+              We are looking for students and postdoctoral researchers to work with us on thick battery electrodes,
+              from materials to cells. Backgrounds in materials, chemical or mechanical engineering, chemistry,
+              physics and related fields are welcome.
             </p>
             <ul className="space-y-2">
               {[
-                'Competitive stipend and research support',
-                'Access to state-of-the-art characterization facilities at KIST',
-                'Opportunities for industry collaboration and technology transfer',
+                'Research across the whole chain: materials, wet and dry processing, cells, digital twins and AI',
+                'Research infrastructure of the KIST Energy Storage Research Center',
+                'Industry experience through joint projects with companies',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-[#1a1f2e]/70">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="mt-0.5 flex-shrink-0">

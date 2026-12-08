@@ -34,6 +34,8 @@ import detailBinderProcess from '../imports/detail-binder-process.webp'
 import detailLfpHighDensity from '../imports/detail-lfp-high-density.webp'
 import researchHighEnergyDensity from '../imports/research-high-energy-density.jpg'
 import researchDryRheology from '../imports/research-dry-rheology.jpg'
+import researchCbd from '../imports/research-cbd.jpg'
+import researchAbc from '../imports/research-abc.jpg'
 import researchDryAnodeMap from '../imports/research-dry-anode-map.jpg'
 import researchDryAdditive from '../imports/research-dry-additive.jpg'
 import schematicAbcDry from '../imports/schematic-abc-dry.svg'
@@ -66,9 +68,8 @@ export interface Publication {
   authors: string
   journal: string
   year: number
-  link: string
-  doi?: string
-  volume?: string
+  link: string // https://doi.org/…
+  volume?: string // volume(issue), pages or article number
   impactFactor?: number
   isCorresponding?: boolean
   coverImage?: string
@@ -79,7 +80,7 @@ export interface Publication {
 // Single source of truth for lab publications — the Publications page and
 // the Home page "Featured Publications" section both read from this array,
 // so updating it here keeps both pages in sync. The first 4 entries are
-// shown as "Featured Publications" on both pages (PUBLICATIONS.slice(0, 4)),
+// shown as "Featured Publications" on Home (PUBLICATIONS.slice(0, 4)),
 // so their order matters; the rest just need to be grouped correctly by year.
 export const PUBLICATIONS: Publication[] = [
   {
@@ -88,7 +89,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'A Dispersant-Driven Carbon-Binder Domains Homogeneity in High-Energy-Density Electrodes for Lithium-Ion Batteries',
     authors: 'D.S. Kwon, M.Y. Seo, J. Ahn, Y.J. Jeong, W. Shin, W. Ko, M.J. Kim, J. Lee, W.Y. Jeon, M.J. Choi, K.I. Kim, J.J. Eom, S.Y. Oh, H. Lee, J. Bang, J. Kim, Y.J. Kim, J.K. Yoo',
     journal: 'Advanced Science',
-    link: 'https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/advs.77293',
+    volume: '13(62), e77293',
+    link: 'https://doi.org/10.1002/advs.77293',
     coverImage: pubAdvs2026Fig1,
   },
   {
@@ -97,7 +99,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Concurrently Achieving 10 mAh cm⁻² and Ultralow Binder Content via Active-Surface-Guided Fibrillation for Fab-Scale Dry-Processed Lithium-ion Batteries',
     authors: 'J. Park, H. Oh, J.H. Lim, S. Jung, N. Yoo, J.K. Yoo, K.M. Jeong, K.Y. Park',
     journal: 'Advanced Energy Materials',
-    link: 'https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/aenm.202504005',
+    volume: '16(7), e04005',
+    link: 'https://doi.org/10.1002/aenm.202504005',
     coverImage: pubAenm2026Fig1,
   },
   {
@@ -106,7 +109,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Ultrahigh-Mass-Loading Electrodes With Enhanced Homogeneity Using a High-Concentration Slurry for Lithium-Ion Batteries',
     authors: 'J.K. Park, W. Shin, W. Jo, H.J. Lee, W.Y. Jeon, J. Ahn, J. Yoon, Y.J. Jeong, J. Oh, M. Kang, M.J. Choi, J. Joo, J. Kim, S.K. Cho, J.D. Park, J. Nam, J.K. Yoo',
     journal: 'Carbon Energy',
-    link: 'https://onlinelibrary.wiley.com/doi/abs/10.1002/cey2.70108',
+    volume: '8(1), e70108',
+    link: 'https://doi.org/10.1002/cey2.70108',
     coverImage: pubCey2026Fig1,
   },
   {
@@ -115,7 +119,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Fluorine-Free Binder Strategies for High-Nickel Cathodes: Toward PFAS-Free Lithium-Ion Batteries',
     authors: 'W. Shin, D.S. Kwon, M. Kim, J. Woo, H.G. Jung, J. Bang, J. Shim, J.K. Yoo',
     journal: 'ChemSusChem',
-    link: 'https://chemistry-europe.onlinelibrary.wiley.com/doi/abs/10.1002/cssc.202501943',
+    volume: '19(1), e202501943',
+    link: 'https://doi.org/10.1002/cssc.202501943',
     coverImage: pubCssc2026Fig1,
   },
   {
@@ -124,7 +129,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Enhancing Structural Flexibility in P2-type Ni-Mn-based Na-layered Cathodes for High Power-Capability and Fast Charging/Discharging Performance',
     authors: 'B. Ku, J. Ahn, H. Lee, H. Ahn, J. Lee, H. Kweon, M. Choi, H.G. Jung, K. Ihm, E. Sim, J.K. Yoo, J. Kim',
     journal: 'Energy Storage Materials',
-    link: 'https://www.sciencedirect.com/science/article/pii/S2405829724007566',
+    volume: '74, 103930',
+    link: 'https://doi.org/10.1016/j.ensm.2024.103930',
     coverImage: pubEsm2025Fig1,
   },
   {
@@ -133,7 +139,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'A Fluorine-Free Binder with Organic-Inorganic Crosslinked Networks Enabling Structural Stability of Ni-Rich Layered Cathodes in Lithium-Ion Batteries',
     authors: 'J. Jang, J. Ahn, J. Ahn, U. Jeong, J. Yoon, J.K. Park, W. Shin, M.J. Kang, M.K. Cho, D.J. Kang, J. Kim, J.K. Yoo, H.G. Im',
     journal: 'Advanced Functional Materials',
-    link: 'https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/adfm.202410866',
+    volume: '34(42), 2410866',
+    link: 'https://doi.org/10.1002/adfm.202410866',
     coverImage: pubAfm2024Fig1,
   },
   {
@@ -142,7 +149,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Stable High-Voltage Operation of Oxygen Redox in P2-type Na-Layered Oxide Cathode at Fast Discharging via Enhanced Kinetics',
     authors: 'B. Ku, H. Ahn, S. Lee, J. Ahn, M. Choi, J. Kang, H. Park, J. Kim, A.Y. Kim, H.G. Jung, J.K. Yoo, J. Kim',
     journal: 'Energy Storage Materials',
-    link: 'https://www.sciencedirect.com/science/article/pii/S2405829723003306',
+    volume: '62, 102952',
+    link: 'https://doi.org/10.1016/j.ensm.2023.102952',
     coverImage: pubEsm2023Fig1,
   },
   {
@@ -151,7 +159,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Gel Polymer Electrolyte with Improved Adhesion Property Based on Poly(4-hydroxybutyl acrylate) for Lithium-Ion Batteries',
     authors: 'H.J. Choi, Y.J. Jeong, H.S. Choi, J.S. Kim, J. Ahn, W. Shin, B.M. Jung, E. Cho, H.J. Lee, J.H. Choi, M.J. Choi, J. Yoon, J.W. Yi, G.T. Hwang, J.K. Yoo, K. Chung',
     journal: 'Chemical Engineering Journal',
-    link: 'https://www.sciencedirect.com/science/article/pii/S1385894723044042',
+    volume: '474, 145673',
+    link: 'https://doi.org/10.1016/j.cej.2023.145673',
     coverImage: pubCej2023aFig1,
   },
   {
@@ -160,7 +169,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Highly Efficient Oxidation of Single-Walled Carbon Nanotubes in Liquid Crystalline Phase and Dispersion for Applications in Li-Ion Batteries',
     authors: 'J.H. Kim, J. Ahn, H.M. Kim, J.Y. Cho, D.G. Lee, Y. Oh, J.H. Park, J.S. Kim, J.K. Yoo, J.T. Han',
     journal: 'Chemical Engineering Journal',
-    link: 'https://www.sciencedirect.com/science/article/pii/S1385894723000815',
+    volume: '458, 141350',
+    link: 'https://doi.org/10.1016/j.cej.2023.141350',
     coverImage: pubCej2023bFig1,
   },
   {
@@ -169,7 +179,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'A High-Energy Conversion-Type Cathode Activated by Amorpholization for Li Rechargeable Batteries',
     authors: 'Y. Lee, J. Kang, J. Ahn, W. Ko, H. Park, S. Lee, S. Lee, J.K. Yoo, J. Kim',
     journal: 'Journal of Materials Chemistry A',
-    link: 'https://pubs.rsc.org/ta/article-abstract/10/37/20080/789574',
+    volume: '10(37), 20080–20089',
+    link: 'https://doi.org/10.1039/d2ta02167f',
     coverImage: pubJmca2022Fig1,
   },
   {
@@ -178,7 +189,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Synergetic Effect of Hybrid Conductive Additives for High-Capacity and Excellent Cyclability in Si Anodes',
     authors: 'B.I. Yoo, H.M. Kim, M.J. Choi, J.K. Yoo',
     journal: 'Nanomaterials',
-    link: 'https://www.mdpi.com/2079-4991/12/19/3354',
+    volume: '12(19), 3354',
+    link: 'https://doi.org/10.3390/nano12193354',
     coverImage: pubNano2022aFig1,
   },
   {
@@ -187,7 +199,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Solvent-Free Fabrication of Thick Electrodes in Thermoplastic Binders for High Energy Density Lithium-Ion Batteries',
     authors: 'H.M. Kim, B.I. Yoo, J.W. Yi, M.J. Choi, J.K. Yoo',
     journal: 'Nanomaterials',
-    link: 'https://www.mdpi.com/2079-4991/12/19/3320',
+    volume: '12(19), 3320',
+    link: 'https://doi.org/10.3390/nano12193320',
     coverImage: pubNano2022bFig1,
   },
   {
@@ -196,7 +209,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'A Novel Organosilicon-Type Binder for LiCoO2 Cathode in Li-Ion Batteries',
     authors: 'J. Ahn, H.G. Im, Y. Lee, D. Lee, H. Jang, Y. Oh, K. Chung, T. Park, M.K. Um, J.W. Yi, J. Kim, D.J. Kang, J.K. Yoo',
     journal: 'Energy Storage Materials',
-    link: 'https://www.sciencedirect.com/science/article/pii/S2405829722001945',
+    volume: '49, 58–66',
+    link: 'https://doi.org/10.1016/j.ensm.2022.04.005',
     coverImage: pubEsm2022Fig1,
   },
   {
@@ -205,7 +219,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'K1.5VOPO4F0.5: A Novel High-Power and High-Voltage Cathode for Rechargeable K-Ion Batteries',
     authors: 'H. Park, W. Ko, Y. Lee, J. Kang, J. Ahn, J.K. Yoo, J. Kim',
     journal: 'Journal of Materials Chemistry A',
-    link: 'https://pubs.rsc.org/ta/article-abstract/9/19/11802/749474',
+    volume: '9(19), 11802–11811',
+    link: 'https://doi.org/10.1039/d1ta02247d',
     coverImage: pubJmca2021Fig1,
   },
   {
@@ -214,7 +229,8 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Multifunctional Additives for High-Energy-Density Lithium-Ion Batteries: Improved Conductive Additive/Binder Networks and Enhanced Electrochemical Properties',
     authors: 'J. Ahn, B. Park, J. Kim, M.K. Um, J.W. Yi, J.K. Yoo',
     journal: 'ACS Applied Materials & Interfaces',
-    link: 'https://pubs.acs.org/doi/abs/10.1021/acsami.1c00848',
+    volume: '13(17), 19970–19982',
+    link: 'https://doi.org/10.1021/acsami.1c00848',
     coverImage: pubAcsami2021Fig1,
   },
 ]
@@ -470,6 +486,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   {
     id: 'cbd-homogeneity',
     parent: 'conductive-additives',
+    preview: researchCbd,
     navLabel: 'CBD Homogeneity',
     title: 'Carbon–Binder Domain Homogeneity',
     subtitle: 'Uniform Electrode Structure',
@@ -498,6 +515,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   {
     id: 'abc-composite',
     parent: 'dry-electrode',
+    preview: researchAbc,
     navLabel: 'ABC Composite',
     title: 'ABC Composite',
     subtitle: 'Dry Process Strategy',
@@ -597,6 +615,7 @@ export interface GalleryPhoto {
 export const NEWS_CATEGORY_STYLE: Record<string, { color: string; emoji: string }> = {
   Research: { color: '#003087', emoji: '🔬' },
   Awards: { color: '#c8a84b', emoji: '🏆' },
+  Visits: { color: '#0f766e', emoji: '🤝' },
   'Lab life': { color: '#c0392b', emoji: '🎉' },
 }
 
@@ -649,7 +668,7 @@ export const NEWS: NewsItem[] = [
   {
     id: 5,
     slug: 'vietnamese-deputy-pm-visits-deep-lab',
-    category: 'Research',
+    category: 'Visits',
     date: 'September 8, 2026',
     title: 'Vietnamese Deputy PM Visits DEEP Lab',
     excerpt: 'Deputy Prime Minister Ho Quoc Dung of Vietnam visited KIST as part of an official delegation and observed a live coin-cell assembly demonstration at the DEEP Laboratory.',

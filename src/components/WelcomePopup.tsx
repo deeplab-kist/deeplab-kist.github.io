@@ -4,7 +4,9 @@ import { createPortal } from 'react-dom'
 import '@fontsource-variable/noto-sans-kr' // even Korean weights on every OS (popup only)
 import platesImage from '../imports/popup-electrode-plates.jpg'
 
-// Welcome popup on the Home page: key visual + one short message; details live on /join.
+// Welcome card on the Home page: key visual + one short message; details live on /join.
+// It only rests on top of the page (corner on PC, bottom on phones): no dark backdrop, and the
+// page behind it still scrolls and clicks as usual.
 // Shows on every page load (refresh). X / 닫기 only closes it for this page load;
 // "오늘 하루 보지 않기" hides it until midnight (localStorage).
 
@@ -36,12 +38,7 @@ export default function WelcomePopup() {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
     window.addEventListener('keydown', onKey)
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prevOverflow
-    }
+    return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
   const close = () => {
@@ -62,14 +59,13 @@ export default function WelcomePopup() {
 
   if (!open) return null
 
-  const pill =
-    'inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-white/25 bg-white/15 text-white text-[15px] font-medium hover:bg-white/25 transition-colors'
+  const footerButton =
+    'inline-flex items-center justify-center gap-2 min-h-[48px] px-4 text-white/80 text-[15px] font-medium hover:text-white hover:bg-white/10 transition-colors'
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[70] overflow-y-auto bg-[#020817]/75 backdrop-blur-[6px]"
+      className="fixed inset-x-0 bottom-0 z-40 flex justify-center lg:justify-end p-4 lg:p-6 pointer-events-none"
       style={{ fontFamily: "'Inter Variable', 'Noto Sans KR Variable', system-ui, sans-serif" }}
-      onClick={close}
     >
       <style>{`
         .wp-in { animation: wpin .5s cubic-bezier(.2,.8,.2,1) both; }
@@ -84,24 +80,20 @@ export default function WelcomePopup() {
         }
         @media (prefers-reduced-motion: reduce) { .wp-in { animation: none; } .wp-li { display: none; } }
       `}</style>
-      {/* Card and buttons are scaled down together, slightly more on PC screens */}
-      <div className="min-h-full flex flex-col items-center justify-center gap-4 py-5">
         <div
           role="dialog"
-          aria-modal="true"
           aria-labelledby="welcome-popup-title"
-          className="wp-in [zoom:0.88] lg:[zoom:0.85] relative w-[90vw] max-w-[420px] rounded-[24px] border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.6)] overflow-hidden text-center break-keep"
+          className="wp-in [zoom:0.8] pointer-events-auto relative w-[380px] lg:w-[400px] max-w-full rounded-[24px] border border-white/15 shadow-[0_16px_44px_rgba(2,12,40,0.35)] overflow-hidden text-center break-keep"
           style={{ background: 'linear-gradient(180deg, #14264a 0%, #0b1a3a 48%, #0a2a6b 100%)' }}
-          onClick={(e) => e.stopPropagation()}
         >
-          {/* Electrode plates at their own proportions, melting into the navy card */}
+          {/* Electrode plates (trimmed at the top and bottom), melting into the navy card */}
           <div className="relative">
             <img
               src={platesImage}
               alt=""
               width={710}
               height={630}
-              className="block w-full h-auto [mask-image:linear-gradient(to_bottom,black_66%,transparent_98%)]"
+              className="block w-full h-auto aspect-[2/1] lg:aspect-[3/2] object-cover [mask-image:linear-gradient(to_bottom,black_66%,transparent_98%)]"
             />
             {/* a single Li⁺ drifting across the plates */}
             <span
@@ -110,7 +102,7 @@ export default function WelcomePopup() {
             />
           </div>
 
-          <div className="relative -mt-[52px] px-5 sm:px-7 pb-8">
+          <div className="relative -mt-[52px] px-5 sm:px-7 pb-6">
             <p className="flex items-center justify-center gap-3 text-[12px] font-bold tracking-[0.24em] text-[#67e8f9]">
               <span className="h-px w-9 bg-gradient-to-r from-transparent to-[#67e8f9]/80" />
               RECRUITING
@@ -118,7 +110,7 @@ export default function WelcomePopup() {
             </p>
             <h2
               id="welcome-popup-title"
-              className="mt-2.5 text-[27px] sm:text-[35px] font-extrabold tracking-[-0.03em] leading-[1.25] text-white whitespace-nowrap"
+              className="mt-2.5 text-[28px] lg:text-[32px] font-extrabold tracking-[-0.03em] leading-[1.25] text-white whitespace-nowrap"
             >
               DEEP Lab{' '}
               <span className="bg-gradient-to-r from-[#67e8f9] to-[#93c5fd] bg-clip-text text-transparent">구성원 모집</span>
@@ -144,22 +136,20 @@ export default function WelcomePopup() {
               자세히 보기 →
             </Link>
           </div>
-        </div>
 
-        {/* Outside the card */}
-        <div className="wp-in [zoom:0.88] lg:[zoom:0.85] flex items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
-          <button onClick={hideToday} className={pill}>
-            <span className="w-4 h-4 rounded-[4px] border-[1.5px] border-white/80" aria-hidden="true" />
-            오늘 하루 보지 않기
-          </button>
-          <button onClick={close} className={pill}>
-            닫기
-            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-              <path d="M2 2l10 10M12 2L2 12" />
-            </svg>
-          </button>
+          <div className="relative flex border-t border-white/15">
+            <button onClick={hideToday} className={`${footerButton} flex-1`}>
+              <span className="w-4 h-4 rounded-[4px] border-[1.5px] border-white/70" aria-hidden="true" />
+              오늘 하루 보지 않기
+            </button>
+            <button onClick={close} className={`${footerButton} w-[34%] border-l border-white/15`}>
+              닫기
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M2 2l10 10M12 2L2 12" />
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
     </div>,
     document.body,
   )

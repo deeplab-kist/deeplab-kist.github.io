@@ -4,7 +4,7 @@ import { useFadeIn } from '../hooks/useFadeIn'
 import { NEWS, newsBadge } from '../data'
 import HeroPattern from '../components/HeroPattern'
 
-const CATEGORIES = ['All', 'Research', 'Awards', 'Lab life']
+const CATEGORIES = ['All', 'Research', 'Awards', 'Visits', 'Lab life']
 
 function PageHeader() {
   return (
@@ -40,7 +40,7 @@ function NewsGrid({ items }: { items: typeof NEWS }) {
         return (
           <Link
             key={item.id}
-            to={`/news/${item.slug}`}
+            to={`/gallery/${item.slug}`}
             className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
           >
             {/* Photo */}
@@ -130,7 +130,7 @@ export default function News() {
           {filtered.length > 0 ? (
             <NewsGrid items={filtered} />
           ) : (
-            <div className="text-center py-12 md:py-20 text-gray-400 text-sm">No news in this category yet.</div>
+            <div className="text-center py-12 md:py-20 text-gray-400 text-sm">Nothing in this category yet.</div>
           )}
         </div>
       </section>

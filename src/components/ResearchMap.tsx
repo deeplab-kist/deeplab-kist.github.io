@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { RESEARCH_AREAS, RESEARCH_TOPICS } from '../data'
 import { LogoMark } from './Logo'
 import wetProcess from '../imports/research-wet-process.jpg'
+import electrodeDigitalTwin from '../imports/research-electrode-digital-twin.jpg'
+import demSimulation from '../imports/research-dem-simulation.jpg'
 
 // Research-topic relationship map (Obsidian-graph style).
 // DEEP Lab sits at the centre, wrapped by the two themes every project shares
@@ -26,13 +28,11 @@ interface MapNode {
   area?: string // Research Areas card (id in RESEARCH_AREAS)
   topic?: string // topic with its own detail page (id in RESEARCH_TOPICS)
   picture?: string // own hover picture, for nodes that share an area's link
-  noPicture?: boolean // shares an area's link but still needs its own picture
 }
 
 // Hover preview: the node's own picture. Left blank until it has one.
 function preview(n: MapNode) {
   if (n.picture) return n.picture
-  if (n.noPicture) return undefined
   if (n.topic) return RESEARCH_TOPICS.find((t) => t.id === n.topic)?.preview
   return RESEARCH_AREAS.find((a) => a.id === n.area)?.image
 }
@@ -360,8 +360,8 @@ const NODES: MapNode[] = [
   { id: 'safe', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [700, 592], mob: [200, 452], area: 'non-flammable' },
 
   // Digital twin — named by what they do, not by the commercial software behind them
-  { id: 'edt', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['Electrode', 'Digital Twin'], short: 'Electrode DT', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'digital-twin', noPicture: true },
-  { id: 'psim', desc: 'Particle-scale DEM simulation of powder mixing, slurry flow, coating and calendering.', label: ['Process Simulation', '(DEM)'], short: 'Process Sim.', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [940, 161], mob: [312, 98], area: 'digital-twin', noPicture: true },
+  { id: 'edt', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['Electrode', 'Digital Twin'], short: 'Electrode DT', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'digital-twin', picture: electrodeDigitalTwin },
+  { id: 'psim', desc: 'Particle-scale DEM simulation of powder mixing, slurry flow, coating and calendering.', label: ['Process Simulation', '(DEM)'], short: 'Process Sim.', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [940, 161], mob: [312, 98], area: 'digital-twin', picture: demSimulation },
 ]
 
 // Solid lines = wet process links; dashed lines = dry process links.
@@ -631,7 +631,7 @@ export default function ResearchMap() {
           >
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />
             {preview(n) ? (
-              <img src={preview(n)} alt="" className="block w-full aspect-video object-contain bg-white" />
+              <img src={preview(n)} alt="" className="block w-full aspect-video object-contain bg-[#07141b]" />
             ) : (
               n.id !== 'core' && <div className="w-full aspect-video border-b border-white/10 bg-white/[0.04]" />
             )}

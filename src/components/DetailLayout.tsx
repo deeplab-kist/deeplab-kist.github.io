@@ -165,7 +165,8 @@ export default function DetailLayout(p: DetailLayoutProps) {
                     className="group block p-5 md:p-6 bg-white rounded-xl border border-gray-200 hover:border-[#003087]/30 hover:shadow-md transition-all duration-200"
                   >
                     <p className="mb-1.5 text-[13px] text-gray-500">
-                      <span className="font-semibold italic text-[#003087]">{pub.journal}</span>, {pub.year}
+                      <span className="font-semibold italic text-[#003087]">{pub.journal}</span>
+                      {pub.volume && <> {pub.volume}</>} ({pub.year})
                     </p>
                     <h3 className="text-[15px] md:text-[17px] font-semibold text-gray-900 group-hover:text-[#003087] leading-snug text-pretty mb-2">{pub.title}</h3>
                     <p className="text-[13px] text-gray-500 leading-relaxed"><Authors text={pub.authors} /></p>

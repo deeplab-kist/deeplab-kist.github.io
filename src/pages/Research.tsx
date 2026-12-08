@@ -19,8 +19,8 @@ function PageHeader() {
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300 mb-3">DEEP Laboratory</p>
         <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">Research Areas</h1>
         <p className="text-blue-200 max-w-2xl leading-relaxed mb-5 md:mb-8 text-[15px] md:text-base">
-          Our interdisciplinary research spans electrode fabrication, computational modeling, and materials
-          characterization — united by the mission of advancing sustainable, high-performance energy storage.
+          We engineer thick, high-loading battery electrodes: the conductive additives and binders that go into
+          them, the wet and dry processes that make them, and the digital twins that predict how they perform.
         </p>
 
         {/* Jump navigation */}

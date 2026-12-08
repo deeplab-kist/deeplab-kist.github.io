@@ -20,7 +20,7 @@ const TITLES: [RegExp, string][] = [
   [/^\/research/, 'Research Overview'],
   [/^\/team/, 'Our Team'],
   [/^\/publications/, 'Publications'],
-  [/^\/news/, 'Gallery'],
+  [/^\/gallery/, 'Gallery'],
   [/^\/contact/, 'Contact'],
   [/^\/join/, 'Join Us'],
 ]
@@ -32,6 +32,12 @@ function PageTitle() {
     document.title = hit ? `${hit[1]} | DEEP Laboratory, KIST` : 'DEEP Laboratory | KIST'
   }, [pathname])
   return null
+}
+
+// The Gallery used to live at /news; old links keep working.
+function GalleryRedirect() {
+  const { slug } = useParams()
+  return <Navigate to={`/gallery/${slug}`} replace />
 }
 
 // The four fields used to have pages at /research/<slug>; old links open their overview card.
@@ -55,8 +61,10 @@ export default function App() {
             <Route path="/research/:slug" element={<FieldRedirect />} />
             <Route path="/team" element={<Team />} />
             <Route path="/publications" element={<Publications />} />
-            <Route path="/news" element={<News />} />
-            <Route path="/news/:slug" element={<NewsDetail />} />
+            <Route path="/gallery" element={<News />} />
+            <Route path="/gallery/:slug" element={<NewsDetail />} />
+            <Route path="/news" element={<Navigate to="/gallery" replace />} />
+            <Route path="/news/:slug" element={<GalleryRedirect />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/join" element={<Join />} />
             <Route path="*" element={<NotFound />} />
