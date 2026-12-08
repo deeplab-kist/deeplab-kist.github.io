@@ -84,12 +84,13 @@ export default function WelcomePopup() {
         }
         @media (prefers-reduced-motion: reduce) { .wp-in { animation: none; } .wp-li { display: none; } }
       `}</style>
+      {/* Card and buttons are scaled down together on PC screens */}
       <div className="min-h-full flex flex-col items-center justify-center gap-4 py-5">
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="welcome-popup-title"
-          className="wp-in relative w-[90vw] max-w-[420px] rounded-[24px] border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.6)] overflow-hidden text-center break-keep"
+          className="wp-in lg:[zoom:0.85] relative w-[90vw] max-w-[420px] rounded-[24px] border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.6)] overflow-hidden text-center break-keep"
           style={{ background: 'linear-gradient(180deg, #14264a 0%, #0b1a3a 48%, #0a2a6b 100%)' }}
           onClick={(e) => e.stopPropagation()}
         >
@@ -146,7 +147,7 @@ export default function WelcomePopup() {
         </div>
 
         {/* Outside the card */}
-        <div className="wp-in flex items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
+        <div className="wp-in lg:[zoom:0.85] flex items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
           <button onClick={hideToday} className={pill}>
             <span className="w-4 h-4 rounded-[4px] border-[1.5px] border-white/80" aria-hidden="true" />
             오늘 하루 보지 않기
