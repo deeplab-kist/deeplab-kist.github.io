@@ -62,7 +62,17 @@ export default function Nav() {
           <div className="flex items-center justify-between h-16 lg:h-24">
 
             {/* Left: DEEP Lab logo */}
-            <Link to="/" className="flex-shrink-0 flex items-center">
+            <Link
+              to="/"
+              className="flex-shrink-0 flex items-center"
+              onClick={(e) => {
+                // Already on Home: reload it from the top. Ctrl/Shift-click still opens a new tab or window.
+                if (location.pathname !== '/' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+                e.preventDefault()
+                window.scrollTo({ top: 0, behavior: 'instant' })
+                window.location.reload()
+              }}
+            >
               <Logo className="h-10 lg:h-14 w-auto" />
             </Link>
 
