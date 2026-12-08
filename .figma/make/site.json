@@ -1,7 +1,7 @@
 {
   "description": "Dr. Jung-Keun Yoo's lab at KIST Energy Storage Research Center — dry & wet thick-electrode processing, digital twin simulation, binders and conductive additives.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
