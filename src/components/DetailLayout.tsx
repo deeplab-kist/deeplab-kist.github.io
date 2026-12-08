@@ -120,7 +120,7 @@ export default function DetailLayout(p: DetailLayoutProps) {
                       {f.title && <h3 className="mb-4 md:mb-5 text-[16px] md:text-[18px] font-bold text-gray-900">{f.title}</h3>}
                       {/* Opens the full-size image — the data figures are dense. (Small SVGs are inlined as data: URLs, which browsers won't open.) */}
                       <a href={f.src.startsWith('data:') ? undefined : f.src} target="_blank" rel="noopener noreferrer" className="block [&[href]]:cursor-zoom-in" aria-label={`Open full-size figure: ${f.title ?? f.caption}`}>
-                        <img src={f.src} alt={f.caption} className="block mx-auto w-auto h-auto max-w-full max-h-[760px]" loading="lazy" />
+                        <img src={f.src} alt={f.caption || f.title} className="block mx-auto w-auto h-auto max-w-full max-h-[760px]" loading="lazy" />
                       </a>
                     </div>
                     <figcaption className="px-4 md:px-7 py-4 bg-[#f8fafc] border-t border-gray-200 text-[13.5px] md:text-[14.5px] text-gray-600 leading-relaxed text-pretty">

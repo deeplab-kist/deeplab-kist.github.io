@@ -41,10 +41,11 @@ import researchDryAdditive from '../imports/research-dry-additive.jpg'
 import schematicAbcDry from '../imports/schematic-abc-dry.svg'
 import schematicDryQuantification from '../imports/schematic-dry-quantification.svg'
 import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
-import schematicPtcPrimer from '../imports/schematic-ptc-primer.svg'
+import detailPtcPrimer from '../imports/detail-ptc-primer.jpg'
 import detailConductiveAdditives from '../imports/detail-conductive-additives.webp'
 import detailDispersantCbd from '../imports/detail-dispersant-cbd.webp'
-import detailDryAnode from '../imports/detail-dry-anode.webp'
+import detailDryAnode from '../imports/detail-dry-anode.jpg'
+import detailDryAdditive from '../imports/detail-dry-additive.jpg'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
 import researchVietnamDeputyPmVisit3 from '../imports/research-vietnam-deputy-pm-visit-3.jpg'
@@ -444,7 +445,8 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     moreDescription: [
       'The primer layer conducts normally during operation, but its resistance rises sharply as the cell heats up, interrupting current before a runaway reaction can start. Because it sits between the current collector and the electrode, it adds safety without changing the electrode itself.',
     ],
-    figures: [{ src: schematicPtcPrimer, caption: 'PTC primer foil (schematic): the conductive network in the primer opens as the cell overheats, cutting off current.' }],
+    inDetail: [], // left blank for now
+    figures: [{ src: detailPtcPrimer, title: 'PTC primer foil strategy for suppressing thermal runaway', caption: '' }],
     related: ['dry-electrode', 'thick-slurry'],
     publicationIds: [],
   },
@@ -572,9 +574,8 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       'Wettability, pore structure, scratch and peel strength measured for each layer',
     ],
     moreDescription: ['A thick anode has to take in lithium quickly at the surface and stay attached to the copper foil underneath. A single uniform layer has to compromise between the two, so we design the layers separately and join them into one dry electrode.'],
-    figures: [
-      { src: detailDryAnode, title: 'Double-layer strategy for dry-processed anodes', caption: 'Porosity gradient for fast charging and strong adhesion at the Cu interface: process design, electrode structure, and characterization of the top and bottom layers (AG: artificial graphite, NG: natural graphite).' },
-    ],
+    inDetail: [], // left blank for now
+    figures: [{ src: detailDryAnode, title: 'Double-layer strategy for dry-processed anodes', caption: '' }],
     related: ['dry-electrode', 'dry-quantification', 'dry-additive'],
     publicationIds: [],
   },
@@ -591,7 +592,8 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     lead: 'Functional additives for stronger, more stable dry electrodes.',
     summary: ['Functional additive layer for LFP dry electrodes', 'Aimed at better adhesion and stability'],
     moreDescription: [],
-    figures: [],
+    inDetail: [], // left blank for now
+    figures: [{ src: detailDryAdditive, title: 'CNT-FKM premixing for dry electrodes', caption: '' }],
     related: ['dry-electrode', 'dry-anode', 'abc-composite'],
     publicationIds: [],
   },
