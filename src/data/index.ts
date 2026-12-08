@@ -48,6 +48,7 @@ import detailConductiveAdditives from '../imports/detail-conductive-additives.we
 import detailDispersantCbd from '../imports/detail-dispersant-cbd.webp'
 import detailDryAnode from '../imports/detail-dry-anode.jpg'
 import detailDryAdditive from '../imports/detail-dry-additive.jpg'
+import detailDryQuantification from '../imports/detail-dry-quantification.jpg'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
 import researchVietnamDeputyPmVisit3 from '../imports/research-vietnam-deputy-pm-visit-3.jpg'
@@ -578,7 +579,9 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       { heading: 'Approach', text: 'We follow the effect of PTFE fibrillation through each step of the process. For the dough, large amplitude oscillatory shear (LAOS) measurements, interpreted with the sequence of physical processes (SPP) method, are used to find quantitative indicators of how the PTFE network develops. Comparing doughs with and without conductive additives separates the contribution of each component. Electron microscopy (SEM) and elemental mapping show how the particles are distributed. For the granules obtained after grinding, particle image analysis and powder shear tests give their size, shape and flow behavior. Mechanical and electrochemical tests then show how these differences carry over to the finished electrode.' },
       { heading: 'Outlook', text: 'By comparing these measurements across the process, we aim to establish quantitative relationships among processing conditions, the fibril network, powder behavior and electrode performance. These relationships can provide a basis for checking process consistency and for selecting conditions that improve dry electrodes.' },
     ],
-    figures: [], // to be added
+    figures: [
+      { src: detailDryQuantification, title: 'Quantifying dough and granules', caption: 'Rheology-guided characterization of the dry process. Left: structure of the dough over kneading time, followed by SEM-EDS and by LAOS measurements with SPP analysis, from the beginning of PTFE fibrillation to excessive kneading. Right: powder rheology of the granules (cohesion and flow function) and the effect of PTFE fibrillation on granule formation.' },
+    ],
     related: ['dry-electrode', 'abc-composite', 'digital-twin'],
     publicationIds: ['p2'],
   },
