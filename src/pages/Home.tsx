@@ -7,6 +7,7 @@ import { PI_SUMMARY, CURRENT_MEMBER_COUNT } from './Team'
 import { getFeaturedImage } from '../utils/featuredImages'
 import Authors from '../components/Authors'
 import HeroPattern from '../components/HeroPattern'
+import Logo from '../components/Logo'
 import ResearchMap from '../components/ResearchMap'
 import WelcomePopup from '../components/WelcomePopup'
 import heroSlide1Electrode from '../imports/hero-slide-1-electrode.jpg'
@@ -241,7 +242,7 @@ function WelcomeSection() {
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}
       >
-        <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-4">Welcome</p>
+        <Logo animate="loop" className="block mx-auto mb-8 md:mb-10 w-[270px] md:w-[440px] h-auto" />
         <h2 className="text-[28px] md:text-4xl font-bold text-gray-900 mb-3 relative inline-block">
           Digital Engineering for
           <span

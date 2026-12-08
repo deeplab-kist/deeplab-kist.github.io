@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import headerLogo from '../imports/header-logo.png'
+import Logo from './Logo'
 
 const RESEARCH_DROPDOWN = [
   { label: 'Overview', href: '/research' },
@@ -61,13 +61,9 @@ export default function Nav() {
         <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
           <div className="flex items-center justify-between h-16 lg:h-24">
 
-            {/* Left: DEEP Lab logo — icon + wordmark already baked into this image */}
+            {/* Left: DEEP Lab logo */}
             <Link to="/" className="flex-shrink-0 flex items-center">
-              <img
-                src={headerLogo}
-                alt="DEEP Lab — Dr. Jung-Keun Yoo"
-                className="h-11 lg:h-16 w-auto object-contain"
-              />
+              <Logo className="h-10 lg:h-14 w-auto" />
             </Link>
 
             {/* Center: Nav links */}

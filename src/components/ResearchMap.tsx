@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { RESEARCH_AREAS, RESEARCH_TOPICS } from '../data'
+import { LogoMark } from './Logo'
 
 // Research-topic relationship map (Obsidian-graph style).
 // DEEP Lab sits at the centre, wrapped by the two themes every project shares
@@ -125,16 +126,10 @@ function IsoCube({ x, y, s, top, left, right }: { x: number; y: number; s: numbe
 function Icon({ name, group }: { name: IconName; group: string }) {
   const S = GROUP_SPHERE[group] ?? 'ig-cyan'
   const map: Record<IconName, ReactNode> = {
+    // the lab logo's symbol, scaled from its 352-unit box
     layers: (
-      <g>
-        {[8, 1, -6].map((dy, i) => (
-          <g key={i}>
-            <path d={`M-14 ${dy} L0 ${dy - 7} L14 ${dy} L0 ${dy + 7} Z`} fill={i === 2 ? 'url(#ig-layer)' : i === 1 ? '#38bdf8' : '#1d4ed8'} opacity={i === 2 ? 1 : 0.9} />
-            <path d={`M-14 ${dy} L0 ${dy + 7} L14 ${dy} V${dy + 2} L0 ${dy + 9} L-14 ${dy + 2} Z`} fill="#0c4a6e" opacity={0.8} />
-          </g>
-        ))}
-        <path d="M-4 13 C 5 8 -7 3 2 -2 C 7 -5 5 -10 10 -13" stroke="#a5f3fc" strokeWidth={1.8} fill="none" strokeLinecap="round" />
-        <circle cx="10" cy="-13" r="2" fill="#fff" />
+      <g transform="translate(0 -1.5) scale(0.112) translate(-172 -166)">
+        <LogoMark tile={false} animate="loop" />
       </g>
     ),
     drop: (
