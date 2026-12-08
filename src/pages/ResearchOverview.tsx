@@ -31,10 +31,9 @@ function PageHeader() {
   )
 }
 
-// Crops of research-overview.svg (viewBox 0 0 1440 818) for narrow screens:
-// 1 Materials, 2 Process, 3 Electrode, 4 Cell — then the Data · DT · AI bar.
-const FIGURE_PANELS = ['20 22 290 460', '350 22 485 610', '890 22 290 610', '1195 22 240 610']
-const FIGURE_DT_PANEL = '350 660 1085 148'
+// Crops of research-overview.svg (viewBox 0 0 1440 740) for narrow screens:
+// 1 Materials, 2 Process, 3 Electrode, 4 Cell. The Data · AI bar is repeated as text below them.
+const FIGURE_PANELS = ['20 22 290 460', '350 22 485 601', '890 22 290 601', '1195 22 240 601']
 
 function FigurePanel({ viewBox }: { viewBox: string }) {
   return (
@@ -74,18 +73,17 @@ function Figure() {
               <FigurePanel viewBox={FIGURE_PANELS[2]} />
               <FigurePanel viewBox={FIGURE_PANELS[3]} />
             </div>
-            <div className="overflow-x-auto -mx-2 px-2">
-              <div className="min-w-[640px]">
-                <FigurePanel viewBox={FIGURE_DT_PANEL} />
-              </div>
+            <div className="rounded-xl border border-[#a5f3fc] bg-[#ecfeff] p-4 text-[14px] font-semibold text-[#0e7490] leading-snug">
+              <span className="block w-fit mb-2 rounded-full bg-[#0891b2] px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-white">DATA · AI</span>
+              Measured and simulated data feed back into process design, toward automated manufacturing
             </div>
           </div>
           <figcaption className="mt-3 pt-3 md:mt-5 md:pt-5 border-t border-gray-100 text-[13px] text-gray-500 leading-relaxed">
             <span className="font-bold text-[#003087]">Figure 1 | </span>
             Research framework of the DEEP Laboratory. Electrode materials are processed through wet or dry routes
-            into thick electrodes and cells, while the properties of every intermediate product are quantified and
-            stored in a database. Process simulation and electrode digital twins, combined with AI, predict
-            performance and feed back into automated process design.
+            into thick electrodes and cells. DEM (discrete element method) simulation and rheology quantify powder
+            mixing and PTFE fibrillation in the dry process, and digital twins reproduce the electrode microstructure
+            in 3D. The resulting data feed back into process design, toward AI-driven automated manufacturing.
           </figcaption>
         </figure>
       </div>
