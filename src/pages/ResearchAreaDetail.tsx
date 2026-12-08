@@ -1,6 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { RESEARCH_AREAS, RESEARCH_TOPICS, researchLink } from '../data'
-import { RESEARCH_PILLARS } from '../data/researchPillars'
+import { RESEARCH_AREAS, RESEARCH_TOPICS } from '../data'
 import DetailLayout from '../components/DetailLayout'
 import NotFound from './NotFound'
 
@@ -16,7 +15,6 @@ export default function ResearchAreaDetail() {
 
   const prev = list[(index - 1 + list.length) % list.length]
   const next = list[(index + 1) % list.length]
-  const pillars = RESEARCH_PILLARS.filter((p) => p.areaIds.includes(area.id))
 
   return (
     <DetailLayout
@@ -27,10 +25,7 @@ export default function ResearchAreaDetail() {
       lead={area.lead}
       summary={area.summary}
       figures={area.figures}
-      description={[...area.description, ...area.moreDescription]}
-      linksLabel="Part of"
-      links={pillars.map((p) => ({ to: `/research/${p.slug}`, label: `${p.num} ${p.title}` }))}
-      related={area.related.flatMap(researchLink)}
+      description={area.inDetail ?? [...area.description, ...area.moreDescription]}
       publicationIds={area.publicationIds}
       prev={{ to: `/research/areas/${prev.id}`, label: prev.navLabel }}
       next={{ to: `/research/areas/${next.id}`, label: next.navLabel }}

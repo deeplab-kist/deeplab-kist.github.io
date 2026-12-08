@@ -24,12 +24,14 @@ interface MapNode {
   mob: [number, number]
   area?: string // Research Areas card (id in RESEARCH_AREAS)
   topic?: string // topic with its own detail page (id in RESEARCH_TOPICS)
+  noPicture?: boolean // shares an area's link but still needs its own picture
 }
 
-// Hover preview: the picture used on the Research Areas page
+// Hover preview: the node's own picture. Left blank until it has one.
 function preview(n: MapNode) {
-  const topic = RESEARCH_TOPICS.find((t) => t.id === n.topic)
-  return topic?.preview ?? RESEARCH_AREAS.find((a) => a.id === (topic?.parent ?? n.area))?.image
+  if (n.noPicture) return undefined
+  if (n.topic) return RESEARCH_TOPICS.find((t) => t.id === n.topic)?.preview
+  return RESEARCH_AREAS.find((a) => a.id === n.area)?.image
 }
 
 const COLORS: Record<Group, string> = {
@@ -336,7 +338,7 @@ function Icon({ name, group }: { name: IconName; group: string }) {
 const NODES: MapNode[] = [
   { id: 'core', desc: 'Process engineering for high-loading, next-generation battery electrodes.', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [700, 341], mob: [200, 248] },
 
-  { id: 'wet', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [394, 341], mob: [112, 248], area: 'thick-slurry' },
+  { id: 'wet', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [394, 341], mob: [112, 248], area: 'thick-slurry', noPicture: true },
   { id: 'dry', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [1006, 341], mob: [288, 248], area: 'dry-electrode' },
   { id: 'dt', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [700, 89], mob: [200, 44], area: 'digital-twin' },
 
@@ -355,8 +357,8 @@ const NODES: MapNode[] = [
   { id: 'safe', desc: 'PTC primer foil that cuts off current before thermal runaway (SAFE program).', label: ['PTC Primer', 'Foil'], short: 'PTC Foil', sub: 'Non-flammable', group: 'safety', tier: 2, icon: 'foil', desk: [700, 592], mob: [200, 452], area: 'non-flammable' },
 
   // Digital twin — named by what they do, not by the commercial software behind them
-  { id: 'edt', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['Electrode', 'Digital Twin'], short: 'Electrode DT', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'digital-twin' },
-  { id: 'psim', desc: 'Particle-scale DEM simulation of powder mixing, slurry flow, coating and calendering.', label: ['Process Simulation', '(DEM)'], short: 'Process Sim.', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [940, 161], mob: [312, 98], area: 'digital-twin' },
+  { id: 'edt', desc: '3D microstructure models for tortuosity and effective ion transport.', label: ['Electrode', 'Digital Twin'], short: 'Electrode DT', sub: 'Microstructure', group: 'digital', tier: 2, icon: 'voxel', desk: [460, 161], mob: [88, 98], area: 'digital-twin', noPicture: true },
+  { id: 'psim', desc: 'Particle-scale DEM simulation of powder mixing, slurry flow, coating and calendering.', label: ['Process Simulation', '(DEM)'], short: 'Process Sim.', sub: 'Process simulation', group: 'digital', tier: 2, icon: 'dem', desk: [940, 161], mob: [312, 98], area: 'digital-twin', noPicture: true },
 ]
 
 // Solid lines = wet process links; dashed lines = dry process links.
@@ -625,7 +627,11 @@ export default function ResearchMap() {
             style={{ left: `${(ax / DW) * 100}%`, top: `${(ay / DH) * 100}%`, transform: tf }}
           >
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />
-            {preview(n) && <img src={preview(n)} alt="" className="block w-full aspect-video object-contain bg-white" />}
+            {preview(n) ? (
+              <img src={preview(n)} alt="" className="block w-full aspect-video object-contain bg-white" />
+            ) : (
+              n.id !== 'core' && <div className="w-full aspect-video border-b border-white/10 bg-white/[0.04]" />
+            )}
             <div className="px-4 py-3">
               <p className="text-[12.5px] font-semibold text-white mb-1">{n.label.join(' ')}</p>
               <p className="text-[11.5px] leading-relaxed text-slate-300">{n.desc}</p>

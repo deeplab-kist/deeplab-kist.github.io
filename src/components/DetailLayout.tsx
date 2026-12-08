@@ -28,9 +28,8 @@ export interface DetailLayoutProps {
   summary: string[]
   figures: DetailFigure[]
   description: string[]
-  links: Nav[]
+  links?: Nav[]
   linksLabel?: string
-  related?: Nav[]
   publicationIds: string[]
   prev: Nav
   next: Nav
@@ -137,8 +136,7 @@ export default function DetailLayout(p: DetailLayoutProps) {
                 <p key={i} className="text-[15px] md:text-base text-gray-600 leading-relaxed">{d}</p>
               ))}
             </div>
-            <LinkGroup label={p.linksLabel} links={p.links} />
-            <LinkGroup label="Related topics" links={p.related ?? []} />
+            <LinkGroup label={p.linksLabel} links={p.links ?? []} />
           </div>
 
           {/* 4. Related publications */}

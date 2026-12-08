@@ -32,7 +32,7 @@ import researchThickSlurry from '../imports/research-thick-slurry.jpg'
 import detailBinderVsPvdf from '../imports/detail-binder-vs-pvdf.webp'
 import detailBinderProcess from '../imports/detail-binder-process.webp'
 import detailLfpHighDensity from '../imports/detail-lfp-high-density.webp'
-import researchDryAnode from '../imports/research-dry-anode.webp'
+import researchHighEnergyDensity from '../imports/research-high-energy-density.jpg'
 import schematicAbcDry from '../imports/schematic-abc-dry.svg'
 import schematicDryQuantification from '../imports/schematic-dry-quantification.svg'
 import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
@@ -230,6 +230,7 @@ export interface ResearchArea {
   lead: string
   summary: string[]
   moreDescription: string[]
+  inDetail?: string[] // "In Detail" text; default: description + moreDescription
   figures: { src: string; title?: string; caption: string }[] // research figures on the detail page (the card image is not repeated there)
   related: string[] // ids of related areas / topics, linked from the detail page
   publicationIds: string[]
@@ -251,15 +252,18 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     image: researchThickSlurry,
     color: '#1a4aad',
-    lead: 'Ultrahigh-loading wet electrodes from high-solids slurries — less solvent, faster drying, uniform conductive networks.',
+    lead: 'Thick, uniform electrodes from slurries that need less solvent.',
     summary: [
-      'One-component binder–CNT solutions raise slurry solid content above 77 wt%',
-      'Ultrahigh mass loading with a uniform carbon–binder domain through the thickness',
-      'Rheology, dispersion, coating loading and drying behavior quantified at every step',
-      'Lower solvent use and drying energy for scalable manufacturing',
+      'Solid content above 77 wt%, reached with an integrated binder–CNT dispersion',
+      'About 30% less solvent, with faster drying',
+      'Even distribution of carbon and binder, with better coating quality and adhesion',
+      'High mass loading above 12 mAh cm⁻², and lower CNT content (0.6 vs. 0.85 wt%)',
     ],
-    moreDescription: [
-      'Thick wet electrodes usually fail during drying, when binder and carbon migrate toward the surface. By pre-dispersing CNTs together with the binder, we keep the slurry stable at high solids, shorten drying and suppress binder migration, so the electrode stays homogeneous even at very high loading.',
+    moreDescription: [],
+    inDetail: [
+      'Thicker electrodes store more energy in each cell, but they are harder to make. A conventional slurry contains a lot of solvent. While a thick coating dries, the binder and carbon move toward the surface with that solvent, which leaves the electrode uneven and weakly attached to the foil.',
+      'We disperse the binder and carbon nanotubes (CNTs) together before adding the active material. This integrated dispersion raises the solid content of the slurry above 77 wt%, so there is less solvent to remove and less movement of binder and carbon during drying.',
+      'The resulting electrodes are more uniform through their thickness, adhere better and have low resistance, even with less CNT than the conventional electrode (0.6 vs. 0.85 wt%). Using less solvent and drying faster can also save energy in production (Carbon Energy, 2026).',
     ],
     figures: [
       { src: detailHighSolidsSlurry, title: 'High-concentration slurry system at a glance', caption: 'Low (70 wt%) vs. high (77 wt%) solids content through mixing, coating, drying, and the resulting electrode and cell (Carbon Energy, 2026). Collaboration with Prof. J.D. Park and Prof. J. Nam.' },
@@ -431,14 +435,14 @@ export const RESEARCH_AREAS: ResearchArea[] = [
 // and opened directly from the home research map.
 export interface ResearchTopic extends Omit<ResearchArea, 'image'> {
   parent: string // id of the Research Area it belongs to
-  preview?: string // picture for the map preview (default: the parent area's image)
+  preview?: string // picture for the map preview (left blank until the topic has its own)
 }
 
 export const RESEARCH_TOPICS: ResearchTopic[] = [
   {
     id: 'high-density',
     parent: 'thick-slurry',
-    preview: detailLfpHighDensity,
+    preview: researchHighEnergyDensity,
     navLabel: 'High-Energy-Density Electrodes',
     title: 'High-Energy-Density Electrodes',
     subtitle: 'Dense Electrode Design',
@@ -524,7 +528,6 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   {
     id: 'dry-anode',
     parent: 'dry-electrode',
-    preview: researchDryAnode,
     navLabel: 'Dry Anode',
     title: 'Dry Anode',
     subtitle: 'Dry-Processed Anodes',
