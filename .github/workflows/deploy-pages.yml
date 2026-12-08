@@ -33,7 +33,7 @@ jobs:
 
       - run: pnpm build
         env:
-          BASE_PATH: /deep-lab-website/
+          BASE_PATH: /
 
       - uses: actions/configure-pages@v5
 
