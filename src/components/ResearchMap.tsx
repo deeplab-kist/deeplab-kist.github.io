@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { RESEARCH_AREAS, RESEARCH_TOPICS } from '../data'
 import { LogoMark } from './Logo'
+import wetProcess from '../imports/research-wet-process.jpg'
 
 // Research-topic relationship map (Obsidian-graph style).
 // DEEP Lab sits at the centre, wrapped by the two themes every project shares
@@ -24,11 +25,13 @@ interface MapNode {
   mob: [number, number]
   area?: string // Research Areas card (id in RESEARCH_AREAS)
   topic?: string // topic with its own detail page (id in RESEARCH_TOPICS)
+  picture?: string // own hover picture, for nodes that share an area's link
   noPicture?: boolean // shares an area's link but still needs its own picture
 }
 
 // Hover preview: the node's own picture. Left blank until it has one.
 function preview(n: MapNode) {
+  if (n.picture) return n.picture
   if (n.noPicture) return undefined
   if (n.topic) return RESEARCH_TOPICS.find((t) => t.id === n.topic)?.preview
   return RESEARCH_AREAS.find((a) => a.id === n.area)?.image
@@ -338,7 +341,7 @@ function Icon({ name, group }: { name: IconName; group: string }) {
 const NODES: MapNode[] = [
   { id: 'core', desc: 'Process engineering for high-loading, next-generation battery electrodes.', label: ['DEEP', 'Lab'], group: 'core', tier: 0, icon: 'layers', desk: [700, 341], mob: [200, 248] },
 
-  { id: 'wet', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [394, 341], mob: [112, 248], area: 'thick-slurry', noPicture: true },
+  { id: 'wet', desc: 'Slurry-based manufacturing — mixing, coating and drying of thick electrodes.', label: ['Wet Process'], short: 'Wet', group: 'wet', tier: 1, icon: 'drop', desk: [394, 341], mob: [112, 248], area: 'thick-slurry', picture: wetProcess },
   { id: 'dry', desc: 'Solvent-free electrodes made by PTFE fibrillation and calendering.', label: ['Dry Process'], short: 'Dry', group: 'dry', tier: 1, icon: 'roller', desk: [1006, 341], mob: [288, 248], area: 'dry-electrode' },
   { id: 'dt', desc: 'Virtual electrodes and processes that predict performance before fabrication.', label: ['Digital Twin'], short: 'Digital Twin', group: 'digital', tier: 1, icon: 'cube', desk: [700, 89], mob: [200, 44], area: 'digital-twin' },
 
@@ -428,8 +431,8 @@ export default function ResearchMap() {
     const [x, y] = n.desk
     const r = RADIUS[n.tier]
     const gap = 46
-    if (y < 280) return { n, x, y, r, place: 'below' as const, ax: Math.min(Math.max(x, 200), DW - 200), ay: y + r + gap }
-    if (y > 420) return { n, x, y, r, place: 'above' as const, ax: Math.min(Math.max(x, 200), DW - 200), ay: y - r - gap }
+    if (y < 280) return { n, x, y, r, place: 'below' as const, ax: Math.min(Math.max(x, 235), DW - 235), ay: y + r + gap }
+    if (y > 420) return { n, x, y, r, place: 'above' as const, ax: Math.min(Math.max(x, 235), DW - 235), ay: y - r - gap }
     if (x <= DW / 2) return { n, x, y, r, place: 'right' as const, ax: x + r + gap, ay: y }
     return { n, x, y, r, place: 'left' as const, ax: x - r - gap, ay: y }
   }, [hover, mobile, byId])
@@ -450,9 +453,9 @@ export default function ResearchMap() {
       {/* top sheen */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/60 to-transparent pointer-events-none" />
       {/* header */}
-      <div className="relative text-center px-6 pt-7 md:pt-12 pb-1 md:pb-2">
+      <div className="relative text-center px-6 pt-7 md:pt-10 pb-1 md:pb-2">
         <h3
-          className="text-[17px] md:text-[28px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
+          className="text-[17px] md:text-[24px] font-light leading-tight tracking-[-0.01em] bg-clip-text text-transparent"
           style={{ backgroundImage: 'linear-gradient(180deg, #fbf3dc 0%, #e7d3a1 50%, #b8955a 100%)' }}
         >
           From materials to cells —
@@ -462,7 +465,7 @@ export default function ResearchMap() {
             <br className="md:hidden" /> we engineer it
           </span>
         </h3>
-        <div className="mx-auto mt-4 md:mt-6 h-px w-16 md:w-24 bg-gradient-to-r from-transparent via-[#d9c08a] to-transparent" />
+        <div className="mx-auto mt-4 md:mt-5 h-px w-16 md:w-20 bg-gradient-to-r from-transparent via-[#d9c08a] to-transparent" />
       </div>
       <div className="relative">
       <svg viewBox={vb} className="relative w-full h-auto block select-none" role="img" aria-label="DEEP Lab research topic map">
@@ -562,7 +565,7 @@ export default function ResearchMap() {
           const r = R[n.tier]
           const c = COLORS[n.group]
           const lit = !neighbors || neighbors.has(n.id)
-          const fs = mobile ? (n.tier === 0 ? 11 : n.tier === 1 ? 12.5 : 11) : n.tier === 0 ? 22 : n.tier === 1 ? 17 : 14.5
+          const fs = mobile ? (n.tier === 0 ? 11 : n.tier === 1 ? 12.5 : 11) : n.tier === 0 ? 22 : n.tier === 1 ? 18 : 16
           const lineH = fs * 1.15
           const iconScale = n.tier === 0 ? (mobile ? 0.75 : 1.45) : n.tier === 1 ? (mobile ? 0.95 : 1.75) : mobile ? 0.7 : 1.4
           const isCore = n.tier === 0
@@ -623,7 +626,7 @@ export default function ResearchMap() {
         return (
           <div
             key={n.id}
-            className="rm-card pointer-events-none absolute z-10 w-[340px] overflow-hidden rounded-xl border border-white/15 bg-[#0d1c3f]/95 text-left shadow-2xl backdrop-blur-md"
+            className="rm-card pointer-events-none absolute z-10 w-[310px] overflow-hidden rounded-xl border border-white/15 bg-[#0d1c3f]/95 text-left shadow-2xl backdrop-blur-md"
             style={{ left: `${(ax / DW) * 100}%`, top: `${(ay / DH) * 100}%`, transform: tf }}
           >
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#e7d3a1]/70 to-transparent" />

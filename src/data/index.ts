@@ -33,6 +33,9 @@ import detailBinderVsPvdf from '../imports/detail-binder-vs-pvdf.webp'
 import detailBinderProcess from '../imports/detail-binder-process.webp'
 import detailLfpHighDensity from '../imports/detail-lfp-high-density.webp'
 import researchHighEnergyDensity from '../imports/research-high-energy-density.jpg'
+import researchDryRheology from '../imports/research-dry-rheology.jpg'
+import researchDryAnodeMap from '../imports/research-dry-anode-map.jpg'
+import researchDryAdditive from '../imports/research-dry-additive.jpg'
 import schematicAbcDry from '../imports/schematic-abc-dry.svg'
 import schematicDryQuantification from '../imports/schematic-dry-quantification.svg'
 import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
@@ -515,6 +518,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   {
     id: 'dry-quantification',
     parent: 'dry-electrode',
+    preview: researchDryRheology,
     navLabel: 'Dry-Process Quantification',
     title: 'Dry-Process Quantification',
     subtitle: 'Process Understanding',
@@ -535,6 +539,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   {
     id: 'dry-anode',
     parent: 'dry-electrode',
+    preview: researchDryAnodeMap,
     navLabel: 'Dry Anode',
     title: 'Dry Anode',
     subtitle: 'Dry-Processed Anodes',
@@ -558,6 +563,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   {
     id: 'dry-additive',
     parent: 'dry-electrode',
+    preview: researchDryAdditive,
     navLabel: 'Additives for Dry Electrodes',
     title: 'Additives for Dry Electrodes',
     subtitle: 'Functional Materials',
