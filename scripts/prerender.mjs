@@ -5,7 +5,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const dist = path.resolve('dist')
-const { render, PAGE_PATHS, SITE_URL } = await import(pathToFileURL(path.resolve('.tmp-ssr/entry-server.js')).href)
+const { render, PAGE_PATHS, SITE_URL, SITEMAP_PATHS } = await import(pathToFileURL(path.resolve('.tmp-ssr/entry-server.js')).href)
 const manifest = JSON.parse(await readFile(path.join(dist, '.vite/manifest.json'), 'utf8'))
 const base = process.env.BASE_PATH ?? '/'
 
@@ -48,7 +48,7 @@ async function write(route, file) {
 for (const route of PAGE_PATHS) await write(route, route === '/' ? 'index.html' : `${route.slice(1)}/index.html`)
 await write('/404', '404.html')
 
-const urls = PAGE_PATHS.map((p) => `  <url><loc>${SITE_URL}${p === '/' ? '/' : `${p}/`}</loc></url>`).join('\n')
+const urls = SITEMAP_PATHS.map((p) => `  <url><loc>${SITE_URL}${p === '/' ? '/' : `${p}/`}</loc></url>`).join('\n')
 await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
 await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 

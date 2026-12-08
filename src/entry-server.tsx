@@ -5,7 +5,7 @@ import { pageAt } from './routes'
 import { headTags, metaFor } from './seo'
 
 // Used only at build time, by scripts/prerender.mjs
-export { PAGE_PATHS, SITE_URL } from './seo'
+export { PAGE_PATHS, SITE_URL, SITEMAP_PATHS } from './seo'
 
 export async function render(path: string) {
   const page = pageAt(path)

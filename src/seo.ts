@@ -16,6 +16,7 @@ export interface PageMeta {
   image?: string // bundled picture; the default share picture when left out
   lang?: 'en' | 'ko'
   notFound?: boolean
+  unlisted?: boolean // open to visitors, but kept out of search engines and sitemap.xml
 }
 
 const HOME: PageMeta = {
@@ -43,10 +44,13 @@ const PAGES: Record<string, PageMeta> = {
 
 for (const a of RESEARCH_AREAS) PAGES[`/research/areas/${a.id}`] = named(a.title, a.lead, { image: a.image })
 for (const t of RESEARCH_TOPICS) PAGES[`/research/areas/${t.id}`] = named(t.title, t.lead, { image: t.preview })
-for (const n of NEWS) PAGES[`/gallery/${n.slug}`] = named(n.title, n.excerpt, { image: n.photos[0]?.src })
+for (const n of NEWS) PAGES[`/gallery/${n.slug}`] = named(n.title, n.excerpt, { image: n.photos[0]?.src, unlisted: n.slug.includes('birthday') }) // birthdays carry people's names
 
-/** Every page that gets its own HTML file and a line in sitemap.xml */
+/** Every page that gets its own HTML file */
 export const PAGE_PATHS = Object.keys(PAGES)
+
+/** The ones listed in sitemap.xml */
+export const SITEMAP_PATHS = PAGE_PATHS.filter((p) => !PAGES[p].unlisted)
 
 /** '/team/' and '/team' are the same page */
 export const cleanPath = (pathname: string) => pathname.replace(/\/+$/, '') || '/'
@@ -67,6 +71,7 @@ export function headTags(pathname: string) {
   const description = escape(m.description)
   return [
     `<title>${title}</title>`,
+    ...(m.unlisted ? ['<meta name="robots" content="noindex">'] : []),
     `<meta name="description" content="${description}">`,
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:title" content="${title}">`,
