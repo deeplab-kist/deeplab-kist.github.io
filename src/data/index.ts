@@ -38,7 +38,9 @@ import researchCbd from '../imports/research-cbd.jpg'
 import researchAbc from '../imports/research-abc.jpg'
 import researchDryAnodeMap from '../imports/research-dry-anode-map.jpg'
 import researchDryAdditive from '../imports/research-dry-additive.jpg'
-import schematicAbcDry from '../imports/schematic-abc-dry.svg'
+import detailWetVsDry from '../imports/detail-wet-vs-dry.jpg'
+import detailDryProcessIssues from '../imports/detail-dry-process-issues.jpg'
+import detailAbcComposite from '../imports/detail-abc-composite.jpg'
 import detailDigitalTwin from '../imports/detail-digital-twin.jpg'
 import detailDemSimulation from '../imports/detail-dem-simulation.jpg'
 import detailPtcPrimer from '../imports/detail-ptc-primer.jpg'
@@ -312,12 +314,15 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       'Double-layer dry electrodes and functional additives for adhesion and fast charging',
       'Toward continuous, extruder-based dry electrode manufacturing',
     ],
-    moreDescription: [
-      'Dry processing removes the solvent, drying ovens and NMP recovery of the wet route, but it replaces them with a mechanical problem: how evenly the PTFE binder fibrillates and spreads. We quantify powder flow, kneading torque and film density at each step so that the fibril network — and the final electrode — can be reproduced and scaled.',
+    moreDescription: [],
+    inDetail: [
+      { heading: 'Challenge', text: 'In the wet process, the solvent (NMP) has to be evaporated in a long drying line, which takes space, energy and investment. As it evaporates, the solvent also carries the carbon–binder domain (CBD) toward the surface. The thicker the electrode, the harder it is to keep its structure uniform.' },
+      { heading: 'Approach', text: 'We make electrodes from powder, without solvent. The active material, conductive additive and PTFE binder are mixed and kneaded into a dough, where PTFE forms fine fibrils that hold the particles together. The dough is then ground into granules and rolled into a film. To obtain a uniform CBD, we focus on dispersing carbon nanotubes (CNTs) evenly and optimizing the granule size. Both are difficult without a solvent, and both affect the electrode surface and cell performance.' },
+      { heading: 'Result', text: 'With spray-dried active-material composites, we shorten fabrication time, improve processability and reach a high areal capacity of 10 mAh cm⁻² even at ultralow binder content. We are now extending this work to continuous, extruder-based manufacturing.' },
     ],
     figures: [
-      { src: pubAenm2026Fig1, caption: 'Dry process from mixing to lamination, with kneading torque and fibrillation followed over time (Advanced Energy Materials, 2026).' },
-      { src: schematicAbcDry, caption: 'ABC route (schematic): active material, binder and CNT are combined into one composite powder before kneading.' },
+      { src: detailWetVsDry, title: 'Wet vs. dry process', caption: 'Process and performance comparison of wet and dry electrodes. The dry process needs no solvent drying and makes thicker electrodes feasible, while dispersion and rate performance remain to be improved (AM: active material, C·A: conductive additive).' },
+      { src: detailDryProcessIssues, title: 'Current issues in the dry process', caption: 'Dry electrodes with a uniform CBD require even CNT dispersion and an optimized granule size. Includes material from J. Dyn. Behav. Mater. 2, 326–336 (2016) and J. Energy Storage 148, 120316 (2026).' },
     ],
     related: ['abc-composite', 'dry-quantification', 'dry-anode', 'dry-additive', 'conductive-additives', 'digital-twin'],
     publicationIds: ['p2', 'p12'],
@@ -538,8 +543,16 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       'More even CNT distribution than simple dry mixing',
       'Better powder handling and faster dough formation',
     ],
-    moreDescription: ['CNTs are hard to disperse without a solvent. Preparing the composite first moves that step out of the dry process, so that kneading and calendering start from a uniform powder.'],
-    figures: [{ src: schematicAbcDry, caption: 'ABC composite route from raw materials to dry film (schematic).' }],
+    moreDescription: [],
+    inDetail: [
+      { heading: 'Challenge', text: 'We develop solvent-free dry electrodes for high-loading, thick cathodes and anodes. Without a solvent, however, carbon nanotubes (CNTs) and binder are hard to spread evenly over the active material, and the powder has to flow and knead well for the process to be scaled up.' },
+      { heading: 'Approach', text: 'We combine the active material, binder and CNTs into one composite powder (ABC) by spray drying, before the dry process begins. The composite then goes through powder mixing, kneading, milling and sheeting, and we compare it with the uncombined material at each step.' },
+      { heading: 'Result', text: 'The ABC composite flows better and has a lower powder resistivity. It accelerates PTFE fibrillation, which shortens the kneading time, and improves the mechanical and electrical properties of the electrode. With spray-dried composites, we have reached a high areal capacity of 10 mAh cm⁻² even at ultralow binder content.' },
+      { heading: 'Outlook', text: 'We are working to improve rate performance, and are extending the research to a continuous, extruder-based dry electrode process.' },
+    ],
+    figures: [
+      { src: detailAbcComposite, title: 'Effects of the ABC composite at each process step', caption: 'Application of ABC composites at each process step improves processability as well as electrical and mechanical properties (ABC: active material–binder–CNT composite, Ref: reference without the composite).' },
+    ],
     related: ['dry-electrode', 'conductive-additives', 'dry-quantification'],
     publicationIds: ['p2', 'p12'],
   },

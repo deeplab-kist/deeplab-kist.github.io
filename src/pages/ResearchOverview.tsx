@@ -35,6 +35,10 @@ function PageHeader() {
 // 1 Materials, 2 Process, 3 Electrode, 4 Cell. The Data · AI bar is repeated as text below them.
 const FIGURE_PANELS = ['20 22 290 460', '350 22 485 601', '890 22 290 601', '1195 22 240 601']
 
+// Phones: the panels side by side at one scale, swiped sideways. Materials stops above its paragraph; Process is trimmed to fit a 375px screen.
+const PHONE_PANELS = ['20 22 290 582', '358 22 470 601', ...FIGURE_PANELS.slice(2)]
+const PHONE_SCALE = 0.64
+
 function FigurePanel({ viewBox }: { viewBox: string }) {
   return (
     <div className="rounded-xl border border-gray-100 p-2">
@@ -64,12 +68,25 @@ function Figure() {
             />
           </div>
           <div className="xl:hidden space-y-4" aria-hidden="true">
-            {/* Column widths follow each crop's width so all panels share one scale */}
-            <div className="grid grid-cols-1 md:grid-cols-[290fr_485fr] gap-4">
+            <div className="md:hidden">
+              <p className="mb-2 text-right text-[12px] font-medium text-gray-500">Swipe to see more →</p>
+              <div className="flex items-start gap-3 overflow-x-auto snap-x snap-mandatory -mx-3 px-3 scroll-px-3 pb-2">
+                {PHONE_PANELS.map((v) => {
+                  const [, , w, h] = v.split(' ').map(Number)
+                  return (
+                    <svg key={v} viewBox={v} width={w * PHONE_SCALE} height={h * PHONE_SCALE} className="shrink-0 snap-start" role="presentation">
+                      <use href="#ro-root" />
+                    </svg>
+                  )
+                })}
+              </div>
+            </div>
+            {/* Tablets: column widths follow each crop's width so all panels share one scale */}
+            <div className="hidden md:grid md:grid-cols-[290fr_485fr] gap-4">
               <FigurePanel viewBox={FIGURE_PANELS[0]} />
               <FigurePanel viewBox={FIGURE_PANELS[1]} />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-[290fr_240fr] gap-4">
+            <div className="hidden md:grid md:grid-cols-[290fr_240fr] gap-4">
               <FigurePanel viewBox={FIGURE_PANELS[2]} />
               <FigurePanel viewBox={FIGURE_PANELS[3]} />
             </div>
