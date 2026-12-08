@@ -1,7 +1,7 @@
 import joinMaterials from '../imports/join-materials.webp'
 import joinProcess from '../imports/join-process.webp'
-import joinCell from '../imports/join-cell.webp'
-import joinDigitalTwin from '../imports/join-digital-twin.webp'
+import joinCell from '../imports/join-cell.jpg'
+import joinDigitalTwin from '../imports/join-digital-twin.jpg'
 
 // Recruitment content shared by the Home "Join Our Group" section and /join.
 
