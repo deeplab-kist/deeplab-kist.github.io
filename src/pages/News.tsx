@@ -4,7 +4,7 @@ import { useFadeIn } from '../hooks/useFadeIn'
 import { NEWS, newsBadge } from '../data'
 import HeroPattern from '../components/HeroPattern'
 
-const CATEGORIES = ['All', 'Research', 'Awards', 'Visits', 'Lab life']
+const CATEGORIES = ['All', 'Research', 'Awards', 'Lab life']
 
 function PageHeader() {
   return (

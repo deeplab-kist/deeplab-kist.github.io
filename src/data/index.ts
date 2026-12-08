@@ -615,7 +615,6 @@ export interface GalleryPhoto {
 export const NEWS_CATEGORY_STYLE: Record<string, { color: string; emoji: string }> = {
   Research: { color: '#003087', emoji: '🔬' },
   Awards: { color: '#c8a84b', emoji: '🏆' },
-  Visits: { color: '#0f766e', emoji: '🤝' },
   'Lab life': { color: '#c0392b', emoji: '🎉' },
 }
 
@@ -668,7 +667,7 @@ export const NEWS: NewsItem[] = [
   {
     id: 5,
     slug: 'vietnamese-deputy-pm-visits-deep-lab',
-    category: 'Visits',
+    category: 'Research',
     date: 'September 8, 2026',
     title: 'Vietnamese Deputy PM Visits DEEP Lab',
     excerpt: 'Deputy Prime Minister Ho Quoc Dung of Vietnam visited KIST as part of an official delegation and observed a live coin-cell assembly demonstration at the DEEP Laboratory.',

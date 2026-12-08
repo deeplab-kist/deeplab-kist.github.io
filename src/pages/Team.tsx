@@ -77,8 +77,7 @@ interface Member {
   role: string
   photo?: string
   research?: string
-  /** KIST mail id only (the part before the @), so no full address sits in the page for spam bots */
-  emailId?: string
+  email?: string
   /** Alumni only: current position */
   job?: string
   /** Optional profile links — shown as small icons under the card, only the ones given */
@@ -93,27 +92,27 @@ interface MemberLinks {
 }
 
 const POSTDOC: Member[] = [
-  { nameKo: '신우현', nameEn: 'Woohyeon Shin', role: 'Postdoctoral Researcher', photo: shinWoohyeonPhoto, research: 'Digital Twin & Simulation', emailId: 'whshin' },
-  { nameKo: '권다솔', nameEn: 'Da-Sol Kwon', role: 'Postdoctoral Researcher', photo: kwonDasolPhoto, research: 'Wet Electrode Cathode', emailId: 'kdasol', links: { scholar: 'https://scholar.google.com/citations?user=2Ca9o5YAAAAJ&hl=ko' } },
+  { nameKo: '신우현', nameEn: 'Woohyeon Shin', role: 'Postdoctoral Researcher', photo: shinWoohyeonPhoto, research: 'Digital Twin & Simulation', email: 'whshin@kist.re.kr' },
+  { nameKo: '권다솔', nameEn: 'Da-Sol Kwon', role: 'Postdoctoral Researcher', photo: kwonDasolPhoto, research: 'Wet Electrode Cathode', email: 'kdasol@kist.re.kr', links: { scholar: 'https://scholar.google.com/citations?user=2Ca9o5YAAAAJ&hl=ko' } },
 ]
 
 const PHD_INTEGRATED: Member[] = [
-  { nameKo: '박준규', nameEn: 'Jun Kyu Park', role: 'Ph.D. Student', photo: parkJunkyuPhoto, research: 'Wet Electrode Cathode', emailId: 'pjk6837' },
-  { nameKo: '우지원', nameEn: 'Jiwon Woo', role: 'Integrated M.S./Ph.D. Student', photo: wooJiwonPhoto, research: 'Dry Electrode Cathode', emailId: 'jwwoo' },
+  { nameKo: '박준규', nameEn: 'Jun Kyu Park', role: 'Ph.D. Student', photo: parkJunkyuPhoto, research: 'Wet Electrode Cathode', email: 'pjk6837@kist.re.kr' },
+  { nameKo: '우지원', nameEn: 'Jiwon Woo', role: 'Integrated M.S./Ph.D. Student', photo: wooJiwonPhoto, research: 'Dry Electrode Cathode', email: 'jwwoo@kist.re.kr' },
 ]
 
 const RESEARCH_INTERN: Member[] = [
-  { nameKo: '신유영', nameEn: 'Yuyeong Shin', role: 'Research Intern', photo: shinYuyeongPhoto, research: 'Dry Electrode Cathode', emailId: 'youyeong.shin' },
-  { nameKo: '김성래', nameEn: 'Seongrae Kim', role: 'Research Intern', photo: kimSeongraePhoto, research: 'Wet Electrode Cathode', emailId: '0926353' },
-  { nameKo: '조지백', nameEn: 'Jiback Cho', role: 'Research Intern', photo: choJibackPhoto, research: 'Dry Electrode Cathode', emailId: 'zeebaek' },
+  { nameKo: '신유영', nameEn: 'Yuyeong Shin', role: 'Research Intern', photo: shinYuyeongPhoto, research: 'Dry Electrode Cathode', email: 'youyeong.shin@kist.re.kr' },
+  { nameKo: '김성래', nameEn: 'Seongrae Kim', role: 'Research Intern', photo: kimSeongraePhoto, research: 'Wet Electrode Cathode', email: '0926353@kist.re.kr' },
+  { nameKo: '조지백', nameEn: 'Jiback Cho', role: 'Research Intern', photo: choJibackPhoto, research: 'Dry Electrode Cathode', email: 'zeebaek@kist.re.kr' },
 ]
 
 const MASTERS_STUDENTS: Member[] = [
-  { nameKo: '정현지', nameEn: 'Hyeon Ji Jeong', role: "Master's Student", photo: jeongHyunjiPhoto, research: 'LFP Dry Electrode Cathode', emailId: '125027' },
-  { nameKo: '이상원', nameEn: 'Sangwon Lee', role: "Master's Student", photo: leeSangwonPhoto, research: 'Dry Electrode Anode', emailId: 'sangwon00' },
-  { nameKo: '양준혁', nameEn: 'Junhyeok Yang', role: "Master's Student", photo: yangJunhyeokPhoto, research: 'Primer Foil & Current Collector', emailId: 'yangjh9812' },
-  { nameKo: '이민수', nameEn: 'Minsoo Lee', role: "Master's Student", photo: leeMinsooPhoto, research: 'Wet Electrode Cathode', emailId: 'mslee' },
-  { nameKo: '송한빈', nameEn: 'Han Bin Song', role: "Master's Student", photo: songHanbinPhoto, research: 'Dry Electrode Cathode', emailId: 'hbsong7905' },
+  { nameKo: '정현지', nameEn: 'Hyeon Ji Jeong', role: "Master's Student", photo: jeongHyunjiPhoto, research: 'LFP Dry Electrode Cathode', email: '125027@kist.re.kr' },
+  { nameKo: '이상원', nameEn: 'Sangwon Lee', role: "Master's Student", photo: leeSangwonPhoto, research: 'Dry Electrode Anode', email: 'sangwon00@kist.re.kr' },
+  { nameKo: '양준혁', nameEn: 'Junhyeok Yang', role: "Master's Student", photo: yangJunhyeokPhoto, research: 'Primer Foil & Current Collector', email: 'yangjh9812@kist.re.kr' },
+  { nameKo: '이민수', nameEn: 'Minsoo Lee', role: "Master's Student", photo: leeMinsooPhoto, research: 'Wet Electrode Cathode', email: 'mslee@kist.re.kr' },
+  { nameKo: '송한빈', nameEn: 'Han Bin Song', role: "Master's Student", photo: songHanbinPhoto, research: 'Dry Electrode Cathode', email: 'hbsong7905@kist.re.kr' },
 ]
 
 // Alumni "role" doubles as the degree label shown on the card (e.g. "M.S. Graduate").
@@ -214,9 +213,6 @@ function PhotoPlaceholder({ size }: { size: 'pi' | 'member' }) {
   )
 }
 
-// Put together only when someone clicks
-const kistAddress = (id: string) => [id, 'kist.re.kr'].join(String.fromCharCode(64))
-
 function MemberCard({ member }: { member: Member }) {
   return (
     <div className="bg-white rounded-xl border border-gray-100 p-4 md:p-6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3">
@@ -248,15 +244,13 @@ function MemberCard({ member }: { member: Member }) {
 
       {/* Email */}
       <div className="text-center">
-        {member.emailId ? (
-          <button
-            type="button"
-            onClick={() => { window.location.href = `mailto:${kistAddress(member.emailId!)}` }}
-            title="Click to write an email"
-            className="text-[11px] text-gray-500 hover:text-[#003087] hover:underline break-words cursor-pointer"
+        {member.email ? (
+          <a
+            href={`mailto:${member.email}`}
+            className="text-[11px] text-gray-500 hover:text-[#003087] hover:underline break-all"
           >
-            {member.emailId} [at] kist.re.kr
-          </button>
+            {member.email}
+          </a>
         ) : (
           <span className="text-[10.5px] text-gray-300">—</span>
         )}
