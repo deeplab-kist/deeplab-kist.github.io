@@ -94,7 +94,7 @@ export default function WelcomePopup() {
               alt=""
               width={710}
               height={630}
-              className="block w-full h-auto aspect-[2/1] lg:aspect-[3/2] object-cover [mask-image:linear-gradient(to_bottom,black_66%,transparent_98%)]"
+              className="block w-full h-auto aspect-[8/5] lg:aspect-[3/2] object-cover object-[50%_36%] lg:object-center [mask-image:linear-gradient(to_bottom,black_66%,transparent_98%)]"
             />
             {/* a single Li⁺ drifting across the plates */}
             <span
