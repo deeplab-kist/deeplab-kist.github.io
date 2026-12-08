@@ -21,11 +21,11 @@ export default function ResearchAreaDetail() {
       back={{ to: '/research/areas', label: 'Research Areas' }}
       eyebrow={area.subtitle}
       title={area.title}
-      tagline={area.details.join(' · ')}
+      highlights={area.details}
       lead={area.lead}
       summary={area.summary}
       figures={area.figures}
-      description={area.inDetail ?? [...area.description, ...area.moreDescription]}
+      description={area.inDetail ?? [...area.description, ...area.moreDescription].map((text) => ({ text }))}
       publicationIds={area.publicationIds}
       prev={{ to: `/research/areas/${prev.id}`, label: prev.navLabel }}
       next={{ to: `/research/areas/${next.id}`, label: next.navLabel }}

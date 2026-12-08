@@ -39,7 +39,6 @@ import schematicDigitalTwin from '../imports/schematic-digital-twin.svg'
 import schematicPtcPrimer from '../imports/schematic-ptc-primer.svg'
 import detailConductiveAdditives from '../imports/detail-conductive-additives.webp'
 import detailDispersantCbd from '../imports/detail-dispersant-cbd.webp'
-import detailHighSolidsSlurry from '../imports/detail-high-solids-slurry.webp'
 import detailDryAnode from '../imports/detail-dry-anode.webp'
 import researchVietnamDeputyPmVisit1 from '../imports/research-vietnam-deputy-pm-visit-1.jpg'
 import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm-visit-2.jpg'
@@ -228,9 +227,9 @@ export interface ResearchArea {
   color: string
   // Detail page (/research/areas/:id) — same template as the overview pillar pages
   lead: string
-  summary: string[]
+  summary: (string | { value: string; text: string })[] // plain points, or key figures shown as tiles
   moreDescription: string[]
-  inDetail?: string[] // "In Detail" text; default: description + moreDescription
+  inDetail?: { heading: string; text: string }[] // "In Detail" text; default: description + moreDescription
   figures: { src: string; title?: string; caption: string }[] // research figures on the detail page (the card image is not repeated there)
   related: string[] // ids of related areas / topics, linked from the detail page
   publicationIds: string[]
@@ -254,19 +253,19 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     color: '#1a4aad',
     lead: 'Thick, uniform electrodes from slurries that need less solvent.',
     summary: [
-      'Solid content above 77 wt%, reached with an integrated binder–CNT dispersion',
-      'About 30% less solvent, with faster drying',
-      'Even distribution of carbon and binder, with better coating quality and adhesion',
-      'High mass loading above 12 mAh cm⁻², and lower CNT content (0.6 vs. 0.85 wt%)',
+      { value: '>77 wt%', text: 'Solid content, reached by dispersing binder and CNTs together' },
+      { value: '~30% less', text: 'Solvent, which also means faster drying' },
+      { value: '>12 mAh cm⁻²', text: 'High-mass-loading electrodes with better coating quality and adhesion' },
+      { value: '0.6 wt% CNT', text: 'Low resistance with less CNT than the conventional 0.85 wt%' },
     ],
     moreDescription: [],
     inDetail: [
-      'Thicker electrodes store more energy in each cell, but they are harder to make. A conventional slurry contains a lot of solvent. While a thick coating dries, the binder and carbon move toward the surface with that solvent, which leaves the electrode uneven and weakly attached to the foil.',
-      'We disperse the binder and carbon nanotubes (CNTs) together before adding the active material. This integrated dispersion raises the solid content of the slurry above 77 wt%, so there is less solvent to remove and less movement of binder and carbon during drying.',
-      'The resulting electrodes are more uniform through their thickness, adhere better and have low resistance, even with less CNT than the conventional electrode (0.6 vs. 0.85 wt%). Using less solvent and drying faster can also save energy in production (Carbon Energy, 2026).',
+      { heading: 'Challenge', text: 'Thicker electrodes store more energy in each cell, but they are harder to make. A conventional slurry contains a lot of solvent. While a thick coating dries, the binder and carbon move toward the surface with that solvent, which leaves the electrode uneven and weakly attached to the foil.' },
+      { heading: 'Approach', text: 'We disperse the binder and carbon nanotubes (CNTs) together before adding the active material. This integrated binder–CNT composite (IBC) solution raises the solid content of the slurry above 77 wt%, so there is less solvent to remove and less movement of binder and carbon during drying.' },
+      { heading: 'Result', text: 'The resulting electrodes are more uniform through their thickness, adhere better and have low resistance, even with less CNT than the conventional electrode (0.6 vs. 0.85 wt%). Using less solvent and drying faster can also save energy in production (Carbon Energy, 2026).' },
     ],
     figures: [
-      { src: detailHighSolidsSlurry, title: 'High-concentration slurry system at a glance', caption: 'Low (70 wt%) vs. high (77 wt%) solids content through mixing, coating, drying, and the resulting electrode and cell (Carbon Energy, 2026). Collaboration with Prof. J.D. Park and Prof. J. Nam.' },
+      { src: pubCey2026Fig1, title: 'High-concentration slurry system at a glance', caption: "Schematic illustration of comparison by electrodes' manufacturing process; pristine-applied electrode with low-solids content (70 wt%) and IBC solution-applied electrode with high-solids content (77 wt%) (Carbon Energy, 2026)." },
     ],
     related: ['high-density', 'conductive-additives', 'cbd-homogeneity', 'fluorine-free', 'dry-electrode'],
     publicationIds: ['p3', 'p1'],
