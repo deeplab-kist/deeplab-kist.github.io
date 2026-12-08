@@ -1,35 +1,18 @@
-import { HashRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
-import { useEffect } from 'react'
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
+import { Suspense, useEffect } from 'react'
 import NotFound from './pages/NotFound'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
-import Home from './pages/Home'
-import Research from './pages/Research'
-import ResearchOverview from './pages/ResearchOverview'
-import ResearchAreaDetail from './pages/ResearchAreaDetail'
-import Team from './pages/Team'
-import Publications from './pages/Publications'
-import News from './pages/News'
-import NewsDetail from './pages/NewsDetail'
-import Contact from './pages/Contact'
-import Join from './pages/Join'
+import { Contact, Home, Join, News, NewsDetail, Publications, Research, ResearchAreaDetail, ResearchOverview, Team } from './routes'
+import { metaFor } from './seo'
 import { RESEARCH_PILLARS } from './data/researchPillars'
-
-const TITLES: [RegExp, string][] = [
-  [/^\/research\/areas/, 'Research Areas'],
-  [/^\/research/, 'Research Overview'],
-  [/^\/team/, 'Our Team'],
-  [/^\/publications/, 'Publications'],
-  [/^\/gallery/, 'Gallery'],
-  [/^\/contact/, 'Contact'],
-  [/^\/join/, 'Join Us'],
-]
 
 function PageTitle() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const hit = TITLES.find(([re]) => re.test(pathname))
-    document.title = hit ? `${hit[1]} | DEEP Laboratory, KIST` : 'DEEP Laboratory | KIST'
+    const { title, lang } = metaFor(pathname)
+    document.title = title
+    document.documentElement.lang = lang ?? 'en'
   }, [pathname])
   return null
 }
@@ -48,11 +31,12 @@ function FieldRedirect() {
 
 export default function App() {
   return (
-    <HashRouter>
+    <>
       <PageTitle />
       <div className="min-h-screen bg-white flex flex-col">
         <Nav />
         <main className="flex-1">
+          <Suspense fallback={<div className="min-h-screen" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/research" element={<ResearchOverview />} />
@@ -69,9 +53,10 @@ export default function App() {
             <Route path="/join" element={<Join />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </main>
         <Footer />
       </div>
-    </HashRouter>
+    </>
   )
 }

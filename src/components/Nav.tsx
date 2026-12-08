@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo'
+import { cleanPath } from '../seo'
 
 const RESEARCH_DROPDOWN = [
   { label: 'Overview', href: '/research' },
@@ -28,6 +29,7 @@ export default function Nav() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const [mobileSub, setMobileSub] = useState<string | null>(null)
   const location = useLocation()
+  const pathname = cleanPath(location.pathname)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -67,7 +69,7 @@ export default function Nav() {
               className="flex-shrink-0 flex items-center"
               onClick={(e) => {
                 // Already on Home: reload it from the top. Ctrl/Shift-click still opens a new tab or window.
-                if (location.pathname !== '/' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+                if (pathname !== '/' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
                 e.preventDefault()
                 window.scrollTo({ top: 0, behavior: 'instant' })
                 window.location.reload()
@@ -79,9 +81,9 @@ export default function Nav() {
             {/* Center: Nav links */}
             <div className="hidden lg:flex items-center gap-0">
               {NAV_LINKS.map((item) => {
-                const isActive = location.pathname === item.href
-                  || (item.href !== '/' && location.pathname.startsWith(item.href))
-                  || (item.dropdown?.some((sub) => location.pathname === sub.href.split('?')[0]) ?? false)
+                const isActive = pathname === item.href
+                  || (item.href !== '/' && pathname.startsWith(item.href))
+                  || (item.dropdown?.some((sub) => pathname === sub.href.split('?')[0]) ?? false)
 
                 if (item.dropdown) {
                   const isOpen = openDropdown === item.label

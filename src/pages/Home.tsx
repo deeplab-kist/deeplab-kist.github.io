@@ -298,7 +298,7 @@ function PiAndStats() {
           <div>
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#67e8f9] mb-3">Principal Investigator</p>
             <h2 className="text-2xl font-bold text-white mb-1">Dr. Jung-Keun Yoo</h2>
-            <p className="text-blue-200 text-[15px] mb-4">유정근 박사 · 책임연구원</p>
+            <p lang="ko" className="text-blue-200 text-[15px] mb-4">유정근 박사 · 책임연구원</p>
             <p className="text-blue-100/90 text-[14.5px] leading-relaxed mb-6 max-w-md">
               Ph.D. KAIST · formerly LG Chem Battery Division and KIMS. Leads research on dry/wet thick-electrode
               processing, digital twins and fluorine-free binders.
@@ -430,10 +430,10 @@ function WorkWithUs() {
           {/* ── Left: text ── */}
           <div>
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Join Our Group</p>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">대학원생 및 박사후연구원 모집</h2>
+            <h2 lang="ko" className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">대학원생 및 박사후연구원 모집</h2>
             <p className="text-base text-gray-400 font-medium mb-7">Graduate &amp; Postdoctoral Recruitment</p>
 
-            <div className="space-y-4 text-[15px] text-gray-600 leading-relaxed mb-8">
+            <div lang="ko" className="space-y-4 text-[15px] text-gray-600 leading-relaxed mb-8">
               <p>
                 한국과학기술연구원(KIST) 에너지저장연구센터 DEEP 연구실에서
                 함께 연구할 대학원생 및 박사후연구원을 모집합니다.
@@ -471,7 +471,7 @@ function WorkWithUs() {
           </div>
 
           {/* ── Right: position cards + info boxes ── */}
-          <div className="space-y-3">
+          <div lang="ko" className="space-y-3">
             {POSITIONS.map((card, i) => (
               <div
                 key={card.title}

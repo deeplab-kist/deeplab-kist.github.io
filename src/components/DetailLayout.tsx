@@ -45,7 +45,6 @@ function SectionTitle({ children }: { children: ReactNode }) {
 export default function DetailLayout(p: DetailLayoutProps) {
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = `${p.title} | DEEP Laboratory, KIST`
   }, [p.title])
 
   const pubs = p.publicationIds

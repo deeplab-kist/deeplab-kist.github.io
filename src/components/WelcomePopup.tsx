@@ -82,6 +82,7 @@ export default function WelcomePopup() {
       `}</style>
         <div
           role="dialog"
+          lang="ko"
           aria-labelledby="welcome-popup-title"
           className="wp-in [zoom:0.8] pointer-events-auto relative w-[380px] lg:w-[400px] max-w-full rounded-[24px] border border-white/15 shadow-[0_16px_44px_rgba(2,12,40,0.35)] overflow-hidden text-center break-keep"
           style={{ background: 'linear-gradient(180deg, #14264a 0%, #0b1a3a 48%, #0a2a6b 100%)' }}

@@ -25,7 +25,7 @@ function PageHeader() {
 
 
 // Scroll to the Collaboration Inquiry form further down this page.
-// (A plain href="#inquiry" would be read as a route by the HashRouter.)
+// (Scrolls smoothly and leaves the address as it is.)
 function scrollToInquiry() {
   document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
@@ -138,7 +138,7 @@ function LocationSection() {
           {/* Info */}
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-1">Getting Here</h2>
-            <p className="text-sm text-gray-400 mb-6">오시는 길</p>
+            <p lang="ko" className="text-sm text-gray-400 mb-6">오시는 길</p>
 
             {/* Address */}
             <div className="bg-gray-50 rounded-xl p-6 mb-5">
@@ -176,15 +176,15 @@ function LocationSection() {
               <div className="space-y-3 text-sm text-gray-600">
                 <div className="flex gap-3">
                   <span className="font-bold text-[#003087] flex-shrink-0 w-28">지하철 / Subway</span>
-                  <span>6호선 상월곡역 (한국과학기술연구원역) 4번 출구에서 도보 약 10분 소요 (후문 방향)</span>
+                  <span lang="ko">6호선 상월곡역 (한국과학기술연구원역) 4번 출구에서 도보 약 10분 소요 (후문 방향)</span>
                 </div>
                 <div className="flex gap-3">
                   <span className="font-bold text-[#003087] flex-shrink-0 w-28">버스 / Bus</span>
-                  <span>201, 273, 1224번 버스 이용, KIST 앞 정류장 하차</span>
+                  <span lang="ko">201, 273, 1224번 버스 이용, KIST 앞 정류장 하차</span>
                 </div>
                 <div className="flex gap-3">
                   <span className="font-bold text-[#003087] flex-shrink-0 w-28">자가용 / By Car</span>
-                  <span>내비게이션에 '한국과학기술연구원' 또는 '화랑로 14길 5' 입력. 내부 주차 가능 (방문객 주차장 이용)</span>
+                  <span lang="ko">내비게이션에 '한국과학기술연구원' 또는 '화랑로 14길 5' 입력. 내부 주차 가능 (방문객 주차장 이용)</span>
                 </div>
               </div>
             </div>
@@ -292,7 +292,7 @@ function InquiryForm() {
           <div className="text-center mb-7 md:mb-10">
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Get in Touch</p>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Collaboration Inquiry / 협력 문의</h2>
-            <p className="text-gray-500 text-sm leading-relaxed">
+            <p lang="ko" className="text-gray-500 text-sm leading-relaxed">
               공동연구, 기술이전 등 협력을 원하시면 아래 양식을 작성해 주세요.
             </p>
           </div>
