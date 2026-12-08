@@ -319,22 +319,22 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     color: '#003087',
     lead: 'More active material, less additive: CNTs that connect the electrode at very low content.',
     summary: [
-      { value: '0.022 wt% SWCNT', text: 'Lowest percolation threshold of the three additives' },
-      { value: '0.27 wt% MWCNT', text: 'About one third of the threshold of carbon black' },
-      { value: '0.77 wt% carbon black', text: 'Needs the most additive to form a connected network' },
+      { value: 'Low percolation', text: 'A continuous electron network at a very small additive content' },
+      { value: 'More active material', text: 'Less additive leaves more room for the material that stores energy' },
+      { value: 'Even dispersion', text: 'CNTs spread uniformly around the active particles' },
       { value: 'Hybrid additives', text: 'Combined carbons that support both electron and ion transport' },
     ],
     moreDescription: [],
     inDetail: [
       { heading: 'Challenge', text: 'A high-energy-density electrode needs a higher fraction of active material, which leaves less room for conductive additives. If the additive content falls too low, the particles are no longer connected and the cell loses performance.' },
       { heading: 'Approach', text: 'We develop conductive additives with a low percolation threshold, the smallest content at which a continuous electron network forms. Carbon nanotubes (CNTs) are long and thin, so they connect the active particles with much less material than carbon black. We also study how to disperse CNTs evenly, and how to combine them with other carbons, such as porous carbon, to keep ion pathways open in thick electrodes.' },
-      { heading: 'Result', text: 'Fitting the electrical conductivity gives percolation thresholds of 0.022 wt% for SWCNT, 0.27 wt% for MWCNT and 0.77 wt% for carbon black. In our rate tests, the best high-rate capacity was reached at about 0.1, 0.8 and 3.0 wt%, respectively. CNTs can therefore reduce the additive content while maintaining cell performance. Because SWCNT is still expensive, we compare cost as well as performance.' },
+      { heading: 'Outlook', text: 'We compare carbon black, MWCNT and SWCNT in conductivity, rate capability and cost to find the right additive, or combination of additives, for each electrode. The goal is to reduce the additive content while improving cell performance.' },
     ],
     figures: [
       { src: detailConductiveAdditives, title: 'Why highly conductive additives', caption: 'Conductive additives with a low percolation threshold are essential for high-energy-density electrodes with a higher fraction of active material. CNT additives are developed to reduce the additive content in the electrode while improving cell performance.' },
     ],
     related: ['cbd-homogeneity', 'thick-slurry', 'dry-electrode', 'abc-composite', 'digital-twin'],
-    publicationIds: ['p1', 'p9', 'p11', 'p15'],
+    publicationIds: [],
   },
   {
     id: 'fluorine-free',
