@@ -188,14 +188,14 @@ function HeroSlider() {
       <button
         onClick={goPrev}
         aria-label="Previous slide"
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white shadow-md flex items-center justify-center text-xl font-medium transition-colors duration-150"
+        className="absolute left-4 bottom-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white shadow-md flex items-center justify-center text-xl font-medium transition-colors duration-150"
       >
         ‹
       </button>
       <button
         onClick={goNext}
         aria-label="Next slide"
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white shadow-md flex items-center justify-center text-xl font-medium transition-colors duration-150"
+        className="absolute right-4 bottom-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white shadow-md flex items-center justify-center text-xl font-medium transition-colors duration-150"
       >
         ›
       </button>
@@ -223,7 +223,7 @@ function HeroSlider() {
       </div>
 
       {/* Slide counter */}
-      <div className="absolute bottom-7 right-10 text-xs text-white/50 font-medium tabular-nums z-20">
+      <div className="hidden md:block absolute bottom-7 right-10 text-xs text-white/50 font-medium tabular-nums z-20">
         {String(current + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
       </div>
     </div>

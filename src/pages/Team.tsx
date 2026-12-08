@@ -401,7 +401,7 @@ function PISection() {
             )}
             <div className="lg:hidden min-w-0">
               <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">{PI_DATA.name}</h3>
-              <p className="text-[#003087] font-semibold text-sm sm:text-base mb-0.5">{PI_DATA.title}</p>
+              <p className="break-keep text-[#003087] font-semibold text-sm sm:text-base mb-0.5">{PI_DATA.title}</p>
               <p className="text-gray-500 text-[13px] sm:text-sm leading-snug">{PI_DATA.affiliation}</p>
               <p className="text-gray-400 text-[13px] sm:text-sm leading-snug">{PI_DATA.division}</p>
             </div>
@@ -411,7 +411,7 @@ function PISection() {
           <div className="lg:col-span-6">
             <div className="hidden lg:block">
               <h3 className="text-2xl font-bold text-gray-900 mb-1">{PI_DATA.name}</h3>
-              <p className="text-[#003087] font-semibold mb-0.5">{PI_DATA.title}</p>
+              <p className="break-keep text-[#003087] font-semibold mb-0.5">{PI_DATA.title}</p>
               <p className="text-gray-500 text-sm mb-1">{PI_DATA.affiliation}</p>
               <p className="text-gray-400 text-sm mb-6">{PI_DATA.division}</p>
             </div>
