@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import HeroPattern from '../components/HeroPattern'
+import { researchLink } from '../data'
 import { RESEARCH_PILLARS } from '../data/researchPillars'
 // Inlined (not <img>) so the figure uses the site's Inter font.
 // Source is a hand-built vector — edit the SVG file directly to change labels.
@@ -98,16 +99,27 @@ function Pillars() {
       <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
         <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {RESEARCH_PILLARS.map((p) => (
-            <Link
+            <div
               key={p.num}
-              to={`/research/${p.slug}`}
-              className="group flex flex-col w-[80%] shrink-0 snap-start md:w-auto rounded-xl border border-gray-100 bg-[#f8fafc] p-5 md:p-7 hover:bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+              id={p.slug}
+              className="flex flex-col w-[80%] shrink-0 snap-start md:w-auto rounded-xl border border-gray-100 bg-[#f8fafc] p-5 md:p-6 scroll-mt-28"
             >
               <p className="text-[12px] font-bold tracking-[0.14em] text-[#06b6d4] mb-2">{p.num}</p>
               <h3 className="text-xl font-bold text-gray-900 mb-3">{p.title}</h3>
               <p className="text-[14px] text-gray-600 leading-relaxed mb-5">{p.card}</p>
-              <span className="mt-auto text-[13px] font-semibold text-[#003087] group-hover:underline">Learn more →</span>
-            </Link>
+              <div className="mt-auto space-y-2">
+                {p.areaIds.flatMap(researchLink).map((a) => (
+                  <Link
+                    key={a.to}
+                    to={a.to}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-[#003087]/20 bg-white px-3.5 py-2.5 text-[13px] font-semibold leading-snug text-[#003087] hover:bg-[#003087] hover:text-white transition-colors"
+                  >
+                    {a.label}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
         <div className="text-center mt-8 md:mt-12">
@@ -124,9 +136,15 @@ function Pillars() {
 }
 
 export default function ResearchOverview() {
+  const [searchParams] = useSearchParams()
+  const field = searchParams.get('field')
+
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [])
+    if (!field) return
+    const t = setTimeout(() => document.getElementById(field)?.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' }), 150)
+    return () => clearTimeout(t)
+  }, [field])
 
   return (
     <>

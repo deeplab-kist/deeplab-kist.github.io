@@ -25,10 +25,10 @@ export const POSITION_TRACKS = [['석사과정', '석·박사 통합과정', '�
 
 // The research flow on /join, left to right
 export const RECRUIT_AREAS = [
-  { ko: '소재', en: 'Materials', desc: '후막 전극을 위한 도전재와 바인더', to: '/research/materials', image: joinMaterials },
-  { ko: '공정', en: 'Process', desc: '습식·건식 공정으로 만드는 후막 전극', to: '/research/process', image: joinProcess },
-  { ko: '전극·셀', en: 'Electrode & Cell', desc: '셀 제작과 전극 구조·성능 분석', to: '/research/electrode-cell', image: joinCell },
-  { ko: '디지털 트윈·AI', en: 'Digital Twin & AI', desc: '데이터와 시뮬레이션 기반 성능 예측', to: '/research/digital-twin-ai', image: joinDigitalTwin },
+  { ko: '소재', en: 'Materials', desc: '후막 전극을 위한 도전재와 바인더', to: '/research?field=materials', image: joinMaterials },
+  { ko: '공정', en: 'Process', desc: '습식·건식 공정으로 만드는 후막 전극', to: '/research?field=process', image: joinProcess },
+  { ko: '전극·셀', en: 'Electrode & Cell', desc: '셀 제작과 전극 구조·성능 분석', to: '/research?field=electrode-cell', image: joinCell },
+  { ko: '디지털 트윈·AI', en: 'Digital Twin & AI', desc: '데이터와 시뮬레이션 기반 성능 예측', to: '/research?field=digital-twin-ai', image: joinDigitalTwin },
 ]
 
 export const WHY_NOW = [

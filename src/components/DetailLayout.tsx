@@ -4,8 +4,8 @@ import { PUBLICATIONS } from '../data'
 import HeroPattern from './HeroPattern'
 import Authors from './Authors'
 
-// Shared template for every research detail page (the 4 overview pillars at
-// /research/:slug and the research areas and topics at /research/areas/:id):
+// Shared template for every research detail page (the research areas and topics
+// at /research/areas/:id):
 // key summary → representative figure(s) → description → related publications.
 
 export interface DetailFigure {
@@ -28,8 +28,6 @@ export interface DetailLayoutProps {
   summary: string[]
   figures: DetailFigure[]
   description: string[]
-  links?: Nav[]
-  linksLabel?: string
   publicationIds: string[]
   prev: Nav
   next: Nav
@@ -37,26 +35,6 @@ export interface DetailLayoutProps {
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-4">{children}</p>
-}
-
-function LinkGroup({ label, links }: { label?: string; links: Nav[] }) {
-  if (!links.length) return null
-  return (
-    <div className="mt-6">
-      {label && <p className="text-[12px] font-semibold text-gray-400 mb-2">{label}</p>}
-      <div className="flex flex-wrap gap-2">
-        {links.map((a) => (
-          <Link
-            key={a.to}
-            to={a.to}
-            className="px-3.5 py-1.5 rounded-full border border-[#003087]/25 text-[13px] font-medium text-[#003087] hover:bg-[#003087] hover:text-white transition-colors"
-          >
-            {a.label} →
-          </Link>
-        ))}
-      </div>
-    </div>
-  )
 }
 
 export default function DetailLayout(p: DetailLayoutProps) {
@@ -136,7 +114,6 @@ export default function DetailLayout(p: DetailLayoutProps) {
                 <p key={i} className="text-[15px] md:text-base text-gray-600 leading-relaxed">{d}</p>
               ))}
             </div>
-            <LinkGroup label={p.linksLabel} links={p.links ?? []} />
           </div>
 
           {/* 4. Related publications */}

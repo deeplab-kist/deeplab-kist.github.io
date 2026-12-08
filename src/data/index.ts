@@ -239,7 +239,7 @@ export interface ResearchArea {
 export const RESEARCH_AREAS: ResearchArea[] = [
   {
     id: 'thick-slurry',
-    navLabel: 'Slurry & Coating',
+    navLabel: 'High-Concentration Slurry',
     title: 'Thick Electrode & High-Concentration Slurry',
     subtitle: "Wet-Slurry Manufacturing",
     description: [
