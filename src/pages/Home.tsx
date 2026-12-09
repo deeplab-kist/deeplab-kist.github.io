@@ -5,7 +5,7 @@ import { PUBLICATIONS, NEWS, newsBadge } from '../data'
 import { POSITIONS } from '../data/recruitment'
 import { PI_SUMMARY, CURRENT_MEMBER_COUNT } from './Team'
 import { getFeaturedImage } from '../utils/featuredImages'
-import Authors from '../components/Authors'
+import Authors, { AuthorMarks } from '../components/Authors'
 import HeroPattern from '../components/HeroPattern'
 import Logo from '../components/Logo'
 import ResearchMap from '../components/ResearchMap'
@@ -593,6 +593,8 @@ function FeaturedPublications() {
             )
           })}
         </div>
+
+        <AuthorMarks className="mt-5" />
 
         <div className="md:hidden text-center mt-8">
           <Link to="/publications" className="text-sm font-medium text-[#003087]">View All →</Link>

@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PUBLICATIONS } from '../data'
 import HeroPattern from './HeroPattern'
-import Authors from './Authors'
+import Authors, { AuthorMarks } from './Authors'
 
 // Shared template for every research detail page (the research areas and topics
 // at /research/areas/:id):
@@ -171,6 +171,7 @@ export default function DetailLayout(p: DetailLayoutProps) {
                     <p className="text-[13px] text-gray-500 leading-relaxed"><Authors text={pub.authors} /></p>
                   </a>
                 ))}
+                <AuthorMarks />
               </div>
             ) : (
               <p className="text-[15px] text-gray-500">Publications from this topic will be listed here as they appear.</p>
