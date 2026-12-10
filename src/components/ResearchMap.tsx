@@ -264,7 +264,7 @@ function Icon({ name, group }: { name: IconName; group: string }) {
     ),
     coat: (
       <g>
-        {/* current-collector foil with a thin FKM coating layer */}
+        {/* current-collector foil with a thin additive coating layer */}
         <path d="M-15 6 L0 13 L15 6 L0 -1 Z" fill="url(#ig-metal)" />
         <path d="M-15 6 L0 13 V15.5 L-15 8.5 Z" fill="#94a3b8" />
         <path d="M15 6 L0 13 V15.5 L15 8.5 Z" fill="#64748b" />

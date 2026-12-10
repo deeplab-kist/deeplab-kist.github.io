@@ -237,6 +237,15 @@ export const PUBLICATIONS: Publication[] = [
     link: 'https://doi.org/10.1021/acsami.1c00848',
     coverImage: pubAcsami2021Fig1,
   },
+  {
+    id: 'p16',
+    year: 2019,
+    title: 'Optimization of Carbon Nanotubes as Conductive Additives for High-Energy-Density Electrodes for Lithium-Ion Batteries',
+    authors: 'J.K. Yoo, Y. Oh, T. Park, K.E. Lee, M.K. Um, J.W. Yi*',
+    journal: 'Energy Technology',
+    volume: '7(5), 1800845',
+    link: 'https://doi.org/10.1002/ente.201800845',
+  },
 ]
 
 export interface ResearchArea {
@@ -326,7 +335,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       { src: detailDryProcessIssues, title: 'Current issues in the dry process', caption: 'Dry electrodes with a uniform CBD require even CNT dispersion and an optimized granule size. Includes material from J. Dyn. Behav. Mater. 2, 326–336 (2016) and J. Energy Storage 148, 120316 (2026).' },
     ],
     related: ['abc-composite', 'dry-quantification', 'dry-anode', 'dry-additive', 'conductive-additives', 'digital-twin'],
-    publicationIds: ['p2', 'p12'],
+    publicationIds: ['p2'],
   },
   {
     id: 'conductive-additives',
@@ -360,7 +369,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       { src: detailConductiveAdditives, title: 'Why highly conductive additives', caption: 'Conductive additives with a low percolation threshold are essential for high-energy-density electrodes with a higher fraction of active material. CNT additives are developed to reduce the additive content in the electrode while improving cell performance.' },
     ],
     related: ['cbd-homogeneity', 'thick-slurry', 'dry-electrode', 'abc-composite', 'digital-twin'],
-    publicationIds: ['p9'],
+    publicationIds: ['p9', 'p16'],
   },
   {
     id: 'fluorine-free',
@@ -555,7 +564,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       { src: detailAbcComposite, title: 'Effects of the ABC composite at each process step', caption: 'Application of ABC composites at each process step improves processability as well as electrical and mechanical properties (ABC: active material–binder–CNT composite, Ref: reference without the composite).' },
     ],
     related: ['dry-electrode', 'conductive-additives', 'dry-quantification'],
-    publicationIds: ['p2', 'p12'],
+    publicationIds: ['p2'],
   },
   {
     id: 'dry-quantification',
@@ -626,17 +635,17 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     details: ['Functional additives', 'CNT dispersion', 'Uniform network'],
     lead: 'Functional additives that spread carbon nanotubes evenly through thick dry electrodes.',
     summary: [
-      'Fluoroelastomer (FKM) premixed with carbon nanotubes, without solvent',
+      'A functional additive premixed with carbon nanotubes, without solvent',
       'More uniform conductive and PTFE networks through the electrode thickness',
       'Lower resistance, with better rate performance and cycling stability',
     ],
     moreDescription: [],
     inDetail: [
       { heading: 'Challenge', text: 'Thick dry electrodes are limited by how well electrons and ions move through them. Carbon nanotubes (CNTs) can form long conductive paths, but they tend to stay bundled and are hard to disperse without a solvent. The conductive network then becomes uneven from the top to the bottom of the electrode.' },
-      { heading: 'Approach', text: 'We premix the CNTs with a fluoroelastomer (FKM) before the usual dry process. FKM adsorbs on the CNT surface and helps to loosen the bundles while everything remains a powder. During warm kneading, FKM softens and lowers the friction between the components, so that CNTs and PTFE can slide and rearrange more easily. This lets us control the structure of the carbon–binder domain (CBD) in LFP electrodes.' },
-      { heading: 'Result', text: 'Compared with electrodes containing CNTs only, those with the CNT–FKM premix have lower resistance and take up electrolyte more easily. Rate performance and cycling stability both improve. Surface potential mapping (KPFM) after charging also shows a more similar electrical state at the top, middle and bottom, which points to a more uniform reaction through the thickness.' },
+      { heading: 'Approach', text: 'We premix the CNTs with a functional additive before the usual dry process. The additive adsorbs on the CNT surface and helps to loosen the bundles while everything remains a powder. During warm kneading, the additive softens and lowers the friction between the components, so that CNTs and PTFE can slide and rearrange more easily. This lets us control the structure of the carbon–binder domain (CBD) in LFP electrodes.' },
+      { heading: 'Result', text: 'Compared with electrodes containing CNTs only, those with the CNT–additive premix have lower resistance and take up electrolyte more easily. Rate performance and cycling stability both improve. Surface potential mapping (KPFM) after charging also shows a more similar electrical state at the top, middle and bottom, which points to a more uniform reaction through the thickness.' },
     ],
-    figures: [{ src: detailDryAdditive, title: 'CNT–FKM premixing for dry electrodes', caption: 'Design of the conductive network in thick LFP dry electrodes through CNT dispersion. Premixing CNTs with a fluoroelastomer (FKM) is intended to give uniform electron pathways across the thickness and to enhance PTFE fibrillation (CBD: carbon–binder domain).' }],
+    figures: [{ src: detailDryAdditive, title: 'CNT–additive premixing for dry electrodes', caption: 'Design of the conductive network in thick LFP dry electrodes through CNT dispersion. Premixing CNTs with a functional additive is intended to give uniform electron pathways across the thickness and to enhance PTFE fibrillation (CBD: carbon–binder domain).' }],
     related: ['dry-electrode', 'dry-anode', 'abc-composite'],
     publicationIds: [],
   },
