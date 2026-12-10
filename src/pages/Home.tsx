@@ -300,8 +300,7 @@ function PiAndStats() {
             <h2 className="text-2xl font-bold text-white mb-1">Dr. Jung-Keun Yoo</h2>
             <p lang="ko" className="text-blue-200 text-[15px] mb-4">유정근 박사 · 책임연구원</p>
             <p className="text-blue-100/90 text-[14.5px] leading-relaxed mb-6 max-w-md">
-              Ph.D. KAIST · formerly LG Chem Battery Division and KIMS. Leads research on dry/wet thick-electrode
-              processing, digital twins and fluorine-free binders.
+              Ph.D. KAIST. Drawing on experience in both industry (LG Chem) and a national research institute, he leads full-cycle research — from electrode materials and wet/dry processing to process simulation, digital twins, and cells — going deep on the electrodes industry actually demands.
             </p>
             <Link
               to="/team"

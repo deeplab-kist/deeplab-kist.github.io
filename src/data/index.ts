@@ -561,7 +561,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       { heading: 'Outlook', text: 'We are working to improve rate performance, and are extending the research to a continuous, extruder-based dry electrode process.' },
     ],
     figures: [
-      { src: detailAbcComposite, title: 'Effects of the ABC composite at each process step', caption: 'Application of ABC composites at each process step improves processability as well as electrical and mechanical properties (ABC: active material–binder–CNT composite, Ref: reference without the composite).' },
+      { src: detailAbcComposite, title: 'Effects of the ABC composite at each process step', caption: 'Effects of the ABC composite at each step of the dry process, compared with a reference without the composite: better powder flow and mixing (mixing), faster PTFE fibrillation in less time at the same energy (kneading), more granules in the target size range (grinding), and a more even, compactable film with fewer edge defects (sheeting and calendering) (ABC: active material–binder–CNT composite, Ref: reference).' },
     ],
     related: ['dry-electrode', 'conductive-additives', 'dry-quantification'],
     publicationIds: ['p2'],
@@ -645,7 +645,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
       { heading: 'Approach', text: 'We premix the CNTs with an additive before the usual dry process. The additive adsorbs on the CNT surface and helps to loosen the bundles while everything remains a powder. During warm kneading, the additive softens and lowers the friction between the components, so that CNTs and PTFE can slide and rearrange more easily. This lets us control the structure of the carbon–binder domain (CBD) in LFP electrodes.' },
       { heading: 'Result', text: 'Compared with electrodes containing CNTs only, those with the CNT–additive premix have lower resistance and take up electrolyte more easily. Rate performance and cycling stability both improve. Surface potential mapping (KPFM) after charging also shows a more similar electrical state at the top, middle and bottom, which points to a more uniform reaction through the thickness.' },
     ],
-    figures: [{ src: detailDryAdditive, title: 'CNT–additive premixing for dry electrodes', caption: 'Design of the conductive network in thick LFP dry electrodes through CNT dispersion. Premixing CNTs with an additive is intended to give uniform electron pathways across the thickness and to enhance PTFE fibrillation (CBD: carbon–binder domain).' }],
+    figures: [{ src: detailDryAdditive, title: 'CNT–additive premixing for dry electrodes', caption: 'Premixing CNTs with an additive before powder mixing loosens CNT bundles in thick LFP dry electrodes. Expected outcomes are a homogeneous conductive network across the thickness, a continuous and interconnected PTFE fibrillar network, and an optimized pore structure for Li⁺ transport (CBD: carbon–binder domain).' }],
     related: ['dry-electrode', 'dry-anode', 'abc-composite'],
     publicationIds: [],
   },
