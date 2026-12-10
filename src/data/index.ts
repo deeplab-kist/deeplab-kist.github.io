@@ -425,7 +425,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     ],
     figures: [
       { src: detailDigitalTwin, title: '3D microstructure analysis and digital twin modeling of thick electrodes', caption: 'Left: 3D reconstruction and digital twin mapping of the CBD microstructure in HNBR- and AFPA-based electrodes at 20 mg cm⁻², showing FIB-SEM tomography, 3D segmentation with porosity, effective ionic diffusivity and tortuosity with Li⁺ diffusion channels, and electrical conductivity and resistance with electron channels. Right: digital twin-based 3D modeling of the top and bottom regions of wet- (WT, WB) and dry-processed (DT, DB) electrodes, comparing 3D inhomogeneity, electrical conductivity and effective diffusivity.' },
-      { src: detailDemSimulation, title: 'DEM simulation of dry powder mixing', caption: 'DEM simulation of powder mixing. Measured powder properties (bulk density, flowability) and mixing conditions are the input. Mixing efficiency, expressed by the Lacey mixing index, and powder properties are then used to predict optimal mixing conditions (AM: active material, Ref.: reference, ABC: ABC composite).' },
+      { src: detailDemSimulation, title: 'DEM simulation across the dry electrode process', caption: 'DEM simulation of each dry-process step: mixing (powder mixture), kneading (electrode dough), grinding (electrode granules) and sheeting (electrode film), to predict optimal process conditions for dry electrodes. The mixing panel compares the Lacey mixing index of the reference and ABC powders (AM: active material, CA: conductive additive, ABC: ABC composite).' },
     ],
     related: ['dry-electrode', 'thick-slurry', 'conductive-additives', 'dry-quantification'],
     publicationIds: [],
@@ -459,7 +459,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
       { heading: 'Result', text: 'The primer foil interrupts current below 130 °C, before the separator melts, and suppresses additional heat generation while preserving thick dry-electrode performance. Because the layer sits between the current collector and the electrode, it builds safety into the cell without modifying the electrode itself.' },
     ],
     figures: [
-      { src: detailPtcPrimer, title: 'PTC primer foil strategy for suppressing thermal runaway', caption: 'Development of thermal runaway (left) and design strategy for the PTC primer foil (right), based on a low percolation threshold, thermal expansion and polymer blending. Includes material from H. Li et al., Small 2021, 17, 2103679.' },
+      { src: detailPtcPrimer, title: 'PTC primer foil strategy for suppressing thermal runaway', caption: 'Left: progression of thermal runaway (T1–T3) and the electrode-level strategy, in which a PTC primer layer between the Al foil and the dry thick electrode keeps room-temperature conductivity but raises its resistance sharply at high temperature. Right: primer layer design based on a low percolation threshold, thermal expansion and polymer blending (A:B ratio), and discharge behavior at 110 °C showing an immediate PTC response. Includes material from H. Li et al., Small 2021, 17, 2103679.' },
     ],
     related: ['dry-electrode', 'thick-slurry'],
     publicationIds: [],
