@@ -63,8 +63,8 @@ const PI_DATA = {
   ],
   stats: [
     { value: '60+', label: 'Publications' },
-    { value: '25', label: 'H-index' },
-    { value: '2,664+', label: 'Citations' },
+    { value: '32', label: 'H-index' },
+    { value: '3,579+', label: 'Citations' },
     { value: '4', label: 'Tech Transfers' },
   ],
 }
