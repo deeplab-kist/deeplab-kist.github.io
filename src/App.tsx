@@ -3,7 +3,7 @@ import { Suspense, useEffect } from 'react'
 import NotFound from './pages/NotFound'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
-import { Contact, Home, Join, News, NewsDetail, Publications, Research, ResearchAreaDetail, ResearchOverview, Team } from './routes'
+import { Contact, Home, Join, News, NewsDetail, Publications, Research, ResearchAreaDetail, ResearchOverview, Team, PI } from './routes'
 import { metaFor } from './seo'
 import { RESEARCH_PILLARS } from './data/researchPillars'
 
@@ -44,6 +44,7 @@ export default function App() {
             <Route path="/research/areas/:id" element={<ResearchAreaDetail />} />
             <Route path="/research/:slug" element={<FieldRedirect />} />
             <Route path="/team" element={<Team />} />
+            <Route path="/pi" element={<PI />} />
             <Route path="/publications" element={<Publications />} />
             <Route path="/gallery" element={<News />} />
             <Route path="/gallery/:slug" element={<NewsDetail />} />

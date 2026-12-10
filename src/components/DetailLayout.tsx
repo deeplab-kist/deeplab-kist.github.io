@@ -25,6 +25,7 @@ export interface DetailLayoutProps {
   title: string
   highlights: string[]
   lead: string
+  ko?: { title: string; text: string }
   summary: (string | { value: string; text: string })[]
   figures: DetailFigure[]
   description: { heading?: string; text: string }[]
@@ -105,6 +106,12 @@ export default function DetailLayout(p: DetailLayoutProps) {
                     </li>
                   ))}
                 </ul>
+              )}
+              {p.ko && (
+                <div lang="ko" className="mt-5 md:mt-6 pt-4 md:pt-5 border-t border-[#003087]/10">
+                  <p className="text-[12px] font-bold tracking-[0.08em] text-[#003087] mb-1.5">국문 요약 · {p.ko.title}</p>
+                  <p className="text-[14.5px] md:text-[15px] text-gray-600 leading-relaxed break-keep">{p.ko.text}</p>
+                </div>
               )}
             </div>
           </div>

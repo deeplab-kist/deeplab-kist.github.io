@@ -259,6 +259,7 @@ export interface ResearchArea {
   color: string
   // Detail page (/research/areas/:id) — same template as the overview pillar pages
   lead: string
+  ko: { title: string; text: string } // Korean summary paragraph on the detail page (for Korean searches)
   summary: (string | { value: string; text: string })[] // plain points, or key figures shown as tiles
   moreDescription: string[]
   inDetail?: { heading: string; text: string }[] // "In Detail" text; default: description + moreDescription
@@ -284,6 +285,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     image: researchThickSlurry,
     color: '#1a4aad',
     lead: 'Thick, uniform electrodes from slurries that need less solvent.',
+    ko: { title: '후막 전극 · 고농도 슬러리', text: '습식 공정에서 바인더와 CNT를 함께 분산해 고형분 77 wt% 이상의 고농도 슬러리를 만들고, 용매 사용량을 약 30% 줄여 건조 시간을 단축합니다. 이를 통해 12 mAh cm⁻² 이상의 고로딩 후막 전극을 균일하게 코팅하며, 기존보다 적은 0.6 wt%의 CNT로도 낮은 저항을 얻습니다.' },
     summary: [
       { value: '>77 wt%', text: 'Solid content, reached by dispersing binder and CNTs together' },
       { value: '~30% less', text: 'Solvent, which also means faster drying' },
@@ -318,6 +320,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     image: researchDryElectrode,
     color: '#003087',
     lead: 'Solvent-free dry electrodes for high-loading cathodes and anodes — 10 mAh cm⁻² even at ultralow binder content.',
+    ko: { title: '건식 전극 공정', text: '용매를 쓰지 않는 건식 공정으로 양극과 음극의 고로딩 후막 전극을 만들며, 매우 적은 바인더 함량에서도 10 mAh cm⁻²를 달성합니다. 활물질–바인더–CNT(ABC) 복합 분말, PTFE 섬유화의 정량 분석, 이중층 건식 전극을 거쳐 압출기 기반의 연속 건식 공정을 목표로 합니다.' },
     summary: [
       'Spray-dried active material–binder–CNT (ABC) composites for NCM and bimodal LFP',
       'Rheology-guided quantification of PTFE fibrillation, from powder to free-standing film',
@@ -353,6 +356,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     image: researchConductiveAdditives,
     color: '#003087',
     lead: 'More active material, less additive: CNTs that connect the electrode at very low content.',
+    ko: { title: '도전재', text: '탄소나노튜브(CNT) 같은 도전재가 아주 적은 함량으로도 전극 전체를 연결하도록 설계해, 그만큼 활물질 비율을 높입니다. CNT를 고르게 분산하고 여러 탄소를 함께 쓰는 하이브리드 도전재로 전자와 이온의 이동을 함께 개선합니다.' },
     summary: [
       { value: 'Low percolation', text: 'A continuous electron network at a very small additive content' },
       { value: 'More active material', text: 'Less additive leaves more room for the material that stores energy' },
@@ -386,6 +390,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     image: researchFluorineFree,
     color: '#2a5fc4',
     lead: 'Fluorine-free binders to replace PVDF, developed from the molecule to the real manufacturing process.',
+    ko: { title: '비불소계 바인더', text: 'PVDF를 대체하는 비불소계(PFAS-free) 바인더를 분자 설계부터 실제 전극 제조 공정까지 개발합니다. 하이니켈 양극과 LFP 전극에 적용해 슬러리, 코팅, 셀 성능을 PVDF와 비교 평가합니다.' },
     summary: [
       'PFAS-free strategies for Ni-rich cathodes',
       'TPU-based binders for LFP electrodes',
@@ -419,6 +424,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     image: researchDigitalTwin,
     color: '#1a4aad',
     lead: 'Electrode digital twins and process simulation that predict structure and performance before fabrication.',
+    ko: { title: '디지털 트윈 · 공정 시뮬레이션', text: '습식·건식 전극의 3차원 디지털 트윈으로 도전재–바인더 영역(CBD) 분포, 굴곡도, 유효 확산도를 비교하고, 입자 단위 DEM 시뮬레이션으로 혼합·니딩·압연 공정을 해석합니다. 공정 데이터베이스와 AI를 연계해 전극을 만들기 전에 구조와 성능을 예측하는 것을 목표로 합니다.' },
     summary: [
       '3D digital twins of wet- and dry-processed electrodes',
       'CBD distribution, tortuosity and effective Li⁺ diffusivity compared in 3D',
@@ -455,6 +461,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
     image: researchNonFlammable,
     color: '#2a5fc4',
     lead: 'PTC primer foils that cut off current before thermal runaway — safety without sacrificing thick-electrode performance.',
+    ko: { title: '안전한 배터리 · PTC 프라이머 호일', text: '열폭주가 시작되기 전에 전류를 차단하는 PTC 프라이머 호일을 집전체에 적용해, 후막 전극의 성능을 유지하면서 배터리 안전성을 높입니다. 분리막이 녹기 전(130 °C 미만)에 저항이 급격히 높아지도록 설계하며, 국가 SAFE 사업에서 셀 단위 안전성을 평가합니다.' },
     summary: [
       'PTC (positive temperature coefficient) primer foil on the current collector',
       'Current cut-off below the separator melting point (<130 °C)',
@@ -495,6 +502,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     description: ['Electrodes that fit more active material into the same volume while keeping ion and electron pathways connected.'],
     details: ['Dense particle packing', 'Higher solid content', 'Connected pathways'],
     lead: 'Dense electrodes designed to store more energy in the same volume.',
+    ko: { title: '고밀도 전극', text: '같은 부피에 더 많은 에너지를 저장하도록 전극을 치밀하게 설계합니다. LFP 마이크로 복합체, MWCNT, TPU 바인더로 슬러리 고형분을 50 wt%에서 55 wt%로 높이고, 압연 과정에서 입자가 재배열되어 치밀한 전극이 만들어집니다.' },
     summary: [
       'Slurry solid content raised from 50 to 55 wt% with LFP microcomposites, MWCNT and a TPU binder',
       'Homogeneous CEI layer and homogeneous Li⁺ transport',
@@ -519,6 +527,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     description: ['Uniform distribution of carbon and binder through the electrode thickness.'],
     details: ['Connected conductive network', 'Uniform binder distribution', 'Open ion pathways'],
     lead: 'The right dispersant lets carbon and binder form one connected, uniform network.',
+    ko: { title: '도전재–바인더 영역(CBD) 균일성', text: '알맞은 분산제를 사용해 탄소와 바인더가 전극 안에서 하나로 연결된 균일한 네트워크를 이루도록 합니다. 활물질 97.9 wt%, CNT 0.425 wt%의 고에너지밀도 전극에서도 바인더가 고르게 분포하고, 전자와 리튬 이온의 이동 경로가 잘 연결됩니다.' },
     summary: [
       { value: '97.9 wt%', text: 'Active material, leaving very little room for carbon and binder' },
       { value: '0.425 wt% CNT', text: 'Enough for strong electrochemical performance when the CBD is well structured' },
@@ -548,6 +557,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     description: ['Active material, binder and conductive carbon combined into one powder for scalable dry processing.'],
     details: ['Composite powder', 'Uniform distribution', 'Better dry processability'],
     lead: 'The components are combined into one powder before the dry process begins.',
+    ko: { title: 'ABC 복합체', text: '분무 건조로 활물질 표면에 CNT와 바인더를 미리 붙인 활물질–바인더–CNT(ABC) 복합 분말을 만들어 건식 공정에 사용합니다. 단순 건식 혼합보다 CNT가 고르게 분포하고, 분말 취급성과 도우 형성 속도가 좋아집니다.' },
     summary: [
       'Spray drying places CNT and binder on the active material in advance',
       'More even CNT distribution than simple dry mixing',
@@ -577,6 +587,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     description: ['Measuring each step of the dry process, from powder to film.'],
     details: ['Powder', 'Dough', 'Granule', 'Film'],
     lead: 'Every dry-process intermediate is measured, so that the process can be reproduced and scaled.',
+    ko: { title: '건식 공정 정량화', text: '건식 전극 공정의 분말, 도우, 과립, 필름 등 모든 중간 단계를 측정해 공정을 재현하고 확대할 수 있게 합니다. SEM과 원소 분석으로 입자 분포를, 도우의 유변 물성으로 PTFE 섬유화 정도를 정량화하고 이를 공정 조건과 연결합니다.' },
     summary: [
       'Particle distribution by SEM and elemental mapping',
       'Dough rheology (LAOS–SPP) as a measure of PTFE fibrillation',
@@ -605,6 +616,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     description: ['Thick dry-processed anodes designed for fast charging and strong adhesion.'],
     details: ['Electrode structure design', 'Fast charging', 'Strong adhesion'],
     lead: 'Anodes made without solvent and structured for fast ion transport and strong adhesion.',
+    ko: { title: '건식 음극', text: '용매 없이 만든 흑연 음극을 이중층으로 설계해, 위층은 기공과 젖음성을 높여 리튬 이온 이동을 빠르게 하고 아래층은 구리 집전체와의 접착력을 강화합니다. 각 층을 따로 롤 밀링한 뒤 하나의 170 µm 이중층 전극으로 접합합니다.' },
     summary: [
       'Top layer: higher porosity and wettability for fast Li⁺ transport',
       'Bottom layer: mechanical integrity and strong adhesion at the Cu interface',
@@ -634,6 +646,7 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
     description: ['Functional additives that improve the structure and performance of dry electrodes.'],
     details: ['Functional additives', 'CNT dispersion', 'Uniform network'],
     lead: 'Functional additives that spread carbon nanotubes evenly through thick dry electrodes.',
+    ko: { title: '건식 전극용 첨가제', text: '용매 없이 첨가제를 탄소나노튜브와 미리 섞어, 후막 건식 전극 전체에 CNT가 고르게 퍼지도록 합니다. 전극 두께 방향으로 도전 네트워크와 PTFE 섬유 네트워크가 균일해져 저항이 낮아지고 율속 특성과 수명이 좋아집니다.' },
     summary: [
       'An additive premixed with carbon nanotubes, without solvent',
       'More uniform conductive and PTFE networks through the electrode thickness',

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import HeroPattern from '../components/HeroPattern'
-import piPhoto from '../imports/pi-jungkeun-yoo.jpg'
+import { Link } from 'react-router-dom'
+import { PI_DATA } from '../data/pi'
 import jeongHyunjiPhoto from '../imports/team-jeong-hyunji.jpg'
 import songHanbinPhoto from '../imports/team-song-hanbin.jpg'
 import leeMinsooPhoto from '../imports/team-lee-minsoo.jpg'
@@ -24,50 +25,6 @@ import hwangYounggeunPhoto from '../imports/team-hwang-younggeun.jpg'
 import jeongYejiPhoto from '../imports/team-jeong-yeji.jpg'
 import jeonWonyongPhoto from '../imports/team-jeon-wonyong.jpg'
 import leeJinyPhoto from '../imports/team-lee-jiny.jpg'
-
-// ── PI data ────────────────────────────────────────────────────────────────
-
-const PI_DATA = {
-  name: 'Jung-Keun Yoo, Ph.D.',
-  title: 'Principal Researcher / 책임연구원',
-  affiliation: 'Korea Institute of Science and Technology (KIST)',
-  division: 'Energy Storage Research Center',
-  photo: piPhoto,
-  email: 'yoojk@kist.re.kr',
-  googleScholar: 'https://scholar.google.com/citations?user=tZx98QoAAAAJ&hl=ko&oi=ao',
-  orcid: 'https://orcid.org/0000-0002-9693-649X',
-  bio: [
-    'Dr. Jung-Keun Yoo is a Principal Researcher at the Energy Storage Research Center, Korea Institute of Science and Technology (KIST).',
-    'He received his B.S. in Metallurgical Systems Engineering from Yonsei University (2009), and his M.S. and Ph.D. in Materials Science and Engineering from KAIST (2011, 2015) under Prof. Yeon-Sik Jung and Prof. Kisuk Kang.',
-    'Following his doctorate, he worked at LG Chem Battery Division (2015–2017) as a Senior Researcher responsible for conductive additive and binder development, and subsequently at the Korea Institute of Materials Science (KIMS, 2017–2024) as a Principal Researcher.',
-    'His research currently focuses on dry/wet thick electrode processing, digital twin simulation, and fluorine-free binder development for next-generation energy storage systems.',
-  ],
-  education: [
-    { period: '2002.03 – 2009.08', degree: 'B.S. Metallurgical Systems Engineering', institution: 'Yonsei University' },
-    { period: '2009.09 – 2011.08', degree: 'M.S. Materials Science & Engineering', institution: 'KAIST' },
-    { period: '2011.09 – 2015.02', degree: 'Ph.D. Materials Science & Engineering', institution: 'KAIST' },
-  ],
-  // newest first
-  awards: [
-    { text: 'Technology Transfer — Binder Technology for Lithium-Ion Batteries', year: '2023' },
-    { text: 'Minister Award, Ministry of Science and ICT', year: '2022' },
-    { text: 'Chairman Award, National Research Council of Science & Technology (NST)', year: '2021' },
-    { text: 'Technology Transfer — Carbon Nanotube (CNT) Conductive Additive Technology', year: '2021' },
-  ],
-  interests: [
-    'Dry Electrode Processing',
-    'Thick Electrode Manufacturing',
-    'Carbon Nanotechnology',
-    'Digital Twin Simulation',
-    'Fluorine-Free Binders',
-  ],
-  stats: [
-    { value: '60+', label: 'Publications' },
-    { value: '32', label: 'H-index' },
-    { value: '3,579+', label: 'Citations' },
-    { value: '4', label: 'Tech Transfers' },
-  ],
-}
 
 // ── Member data ────────────────────────────────────────────────────────────
 
@@ -353,7 +310,7 @@ function PageHeader() {
 
 // ── PI section ─────────────────────────────────────────────────────────────
 
-function PISection() {
+export function PISection({ onProfilePage = false }: { onProfilePage?: boolean }) {
   const { ref, visible } = useFadeIn()
   const [copied, setCopied] = useState(false)
 
@@ -375,13 +332,13 @@ function PISection() {
   }
 
   return (
-    <section id="pi" className="py-14 md:py-24 bg-white scroll-mt-20">
+    <section id={onProfilePage ? undefined : 'pi'} className="py-14 md:py-24 bg-white scroll-mt-20">
       <div
         ref={ref}
         className={`max-w-screen-xl mx-auto px-6 lg:px-10 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
         <div className="flex items-center gap-3 mb-8 md:mb-12">
-          <h2 className="text-2xl font-bold text-gray-900">Principal Investigator</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{onProfilePage ? 'Profile' : 'Principal Investigator'}</h2>
           <div className="flex-1 h-px bg-gray-200" />
         </div>
 
@@ -401,6 +358,7 @@ function PISection() {
             )}
             <div className="lg:hidden min-w-0">
               <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">{PI_DATA.name}</h3>
+              <p className="text-gray-500 text-[13px] sm:text-sm mb-1">{PI_DATA.nameKo} 박사</p>
               <p className="break-keep text-[#003087] font-semibold text-sm sm:text-base mb-0.5">{PI_DATA.title}</p>
               <p className="text-gray-500 text-[13px] sm:text-sm leading-snug">{PI_DATA.affiliation}</p>
               <p className="text-gray-400 text-[13px] sm:text-sm leading-snug">{PI_DATA.division}</p>
@@ -410,7 +368,7 @@ function PISection() {
           {/* Bio column */}
           <div className="lg:col-span-6">
             <div className="hidden lg:block">
-              <h3 className="text-2xl font-bold text-gray-900 mb-1">{PI_DATA.name}</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-1">{PI_DATA.name} <span className="text-gray-400 font-semibold text-xl">{PI_DATA.nameKo}</span></h3>
               <p className="break-keep text-[#003087] font-semibold mb-0.5">{PI_DATA.title}</p>
               <p className="text-gray-500 text-sm mb-1">{PI_DATA.affiliation}</p>
               <p className="text-gray-400 text-sm mb-6">{PI_DATA.division}</p>
@@ -509,6 +467,15 @@ function PISection() {
               >
                 G.SCHOLAR
               </a>
+
+              {!onProfilePage && (
+                <Link
+                  to="/pi"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-gray-200 text-gray-600 text-[12px] font-medium hover:border-[#003087]/30 hover:text-[#003087] transition-all duration-200"
+                >
+                  PROFILE · 박사님 소개 →
+                </Link>
+              )}
             </div>
           </div>
 

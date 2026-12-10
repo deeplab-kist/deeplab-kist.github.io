@@ -23,6 +23,7 @@ export default function ResearchAreaDetail() {
       title={area.title}
       highlights={area.details}
       lead={area.lead}
+      ko={area.ko}
       summary={area.summary}
       figures={area.figures}
       description={area.inDetail ?? [...area.description, ...area.moreDescription].map((text) => ({ text }))}
