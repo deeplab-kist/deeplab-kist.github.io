@@ -16,10 +16,12 @@ function PageHeader() {
       <div className="relative z-10 max-w-screen-xl mx-auto px-6 lg:px-10">
         <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300 mb-3">DEEP Laboratory</p>
         <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">Gallery <span lang="ko" className="block md:inline text-[18px] md:text-2xl font-semibold text-blue-200 md:ml-2">갤러리</span></h1>
-        <p className="text-blue-200 max-w-2xl leading-relaxed">
-          Moments from the Digital Engineering for Electrode Processing Laboratory — conferences, awards,
-          team milestones, and lab life. Press coverage is on the <Link to="/news/" className="text-white underline underline-offset-2 hover:text-blue-100">News</Link> page.
+        <p className="text-blue-200 max-w-2xl leading-relaxed text-pretty">
+          Moments from the Digital Engineering for Electrode Processing Laboratory: conferences, awards, team milestones, and lab life.
         </p>
+        <Link to="/news/" className="inline-block mt-4 text-[14px] font-semibold text-white hover:text-blue-100">
+          Press coverage · <span lang="ko">언론 보도</span> →
+        </Link>
       </div>
     </section>
   )
