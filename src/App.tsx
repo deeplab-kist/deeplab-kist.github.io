@@ -12,7 +12,7 @@ function PageTitle() {
   useEffect(() => {
     const { title, lang } = metaFor(pathname)
     document.title = title
-    document.documentElement.lang = lang ?? 'en'
+    document.documentElement.lang = lang ?? 'ko'
   }, [pathname])
   return null
 }

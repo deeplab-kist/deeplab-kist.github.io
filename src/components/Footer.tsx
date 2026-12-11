@@ -15,7 +15,8 @@ export default function Footer() {
               Digital Engineering for Electrode Processing Laboratory
             </p>
             <p className="text-sm text-gray-600 mb-0.5">Korea Institute of Science and Technology (KIST)</p>
-            <p className="text-sm text-gray-500 mb-5">Energy Storage Research Center</p>
+            <p className="text-sm text-gray-500 mb-1">Energy Storage Research Center</p>
+            <p lang="ko" className="text-[13px] text-gray-500 mb-5 break-keep">KIST DEEP Lab(딥랩) · 유정근 박사 연구실 · 한국과학기술연구원 에너지저장연구센터</p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-500 mb-6">
               <span className="flex items-center gap-1.5">

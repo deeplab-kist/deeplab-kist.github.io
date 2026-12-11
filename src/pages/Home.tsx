@@ -106,18 +106,21 @@ function HeroSlideText({ slide }: { slide: (typeof SLIDES)[number] }) {
 
   return (
     <div className="max-w-2xl">
+      <h1 lang="ko" className={`text-blue-100/90 text-[13px] md:text-[14px] font-semibold tracking-[0.04em] mb-3 ${base} ${state}`}>
+        KIST DEEP Lab · 유정근 박사 연구실
+      </h1>
       <span
         className={`inline-block text-[11px] font-bold tracking-[0.12em] uppercase text-[#c8a84b] mb-4 px-3 py-1 border border-[#c8a84b]/40 rounded ${base} ${state}`}
         style={{ transitionDelay: '0ms' }}
       >
         {slide.label}
       </span>
-      <h1
+      <h2
         className={`text-white font-bold mb-4 leading-tight whitespace-pre-line ${base} ${state}`}
         style={{ fontSize: 'clamp(1.75rem,4vw,3rem)', transitionDelay: '90ms' }}
       >
         {slide.title}
-      </h1>
+      </h2>
       <p className={`text-blue-100 text-base md:text-lg mb-8 leading-relaxed ${base} ${state}`} style={{ transitionDelay: '180ms' }}>
         {slide.subtitle}
       </p>
@@ -340,14 +343,14 @@ function LatestGallery() {
       >
         <div className="flex items-end justify-between mb-8 md:mb-12">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Gallery</p>
+            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Gallery &amp; News</p>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Latest from the Lab</h2>
           </div>
           <Link
             to="/gallery"
             className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-[#003087] hover:gap-3 transition-all duration-200"
           >
-            View Gallery
+            Gallery &amp; News
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -405,7 +408,7 @@ function LatestGallery() {
         </div>
 
         <div className="md:hidden text-center mt-8">
-          <Link to="/gallery" className="text-sm font-medium text-[#003087]">View Gallery →</Link>
+          <Link to="/gallery" className="text-sm font-medium text-[#003087]">Gallery &amp; News →</Link>
         </div>
       </div>
     </section>

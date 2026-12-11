@@ -1,0 +1,9 @@
+# DEEP Lab, KIST (KIST DEEP Lab · 유정근 박사 연구실)
+
+> 한국과학기술연구원(KIST) 에너지저장연구센터 유정근 박사 연구실. 리튬이차전지 후막 전극, 건식 전극 공정, CNT 도전재, 비불소계 바인더, DEM 시뮬레이션과 전극 디지털 트윈을 연구한다.
+
+## 주요 페이지
+- [PI 유정근 박사](https://deeplab-kist.github.io/pi/)
+- [연구분야](https://deeplab-kist.github.io/research/areas/)
+- [논문](https://deeplab-kist.github.io/publications/)
+- [연락처·협력 문의](https://deeplab-kist.github.io/contact/)

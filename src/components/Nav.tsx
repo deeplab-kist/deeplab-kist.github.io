@@ -3,13 +3,16 @@ import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo'
 import { cleanPath } from '../seo'
 
+// '/research' → '/research/', the address each page is published under (saves a redirect)
+const slash = (href: string) => href.replace(/^([^?#]*[^/?#])(?=[?#]|$)/, '$1/')
+
 const RESEARCH_DROPDOWN = [
   { label: 'Overview', href: '/research' },
   { label: 'Research Areas', href: '/research/areas' },
 ]
 
 const TEAM_DROPDOWN = [
-  { label: 'PI', href: '/team?section=pi' },
+  { label: 'PI', href: '/pi' },
   { label: 'Current Members', href: '/team?section=members' },
   { label: 'Alumni', href: '/team?section=alumni' },
 ]
@@ -19,7 +22,7 @@ const NAV_LINKS = [
   { label: 'Research', href: '/research', dropdown: RESEARCH_DROPDOWN },
   { label: 'Our Team', href: '/team', dropdown: TEAM_DROPDOWN },
   { label: 'Publications', href: '/publications' },
-  { label: 'Gallery', href: '/gallery' },
+  { label: 'Gallery & News', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -126,7 +129,7 @@ export default function Nav() {
                           {item.dropdown.map((sub) => (
                             <Link
                               key={sub.label}
-                              to={sub.href}
+                              to={slash(sub.href)}
                               className="flex items-center px-4 py-2.5 text-sm text-gray-600 hover:text-[#003087] hover:bg-[#f0f4fb] transition-colors duration-100"
                               onClick={() => setOpenDropdown(null)}
                             >
@@ -142,7 +145,7 @@ export default function Nav() {
                 return (
                   <Link
                     key={item.label}
-                    to={item.href}
+                    to={slash(item.href)}
                     className={`group px-4 py-2 text-[14px] font-medium transition-colors duration-150 ${
                       isActive ? 'text-[#003087]' : 'text-gray-600 hover:text-[#003087]'
                     }`}
@@ -226,7 +229,7 @@ export default function Nav() {
                       {item.dropdown.map((sub) => (
                         <Link
                           key={sub.label}
-                          to={sub.href}
+                          to={slash(sub.href)}
                           className="px-3 py-2.5 text-[13.5px] text-gray-600 hover:text-[#003087] hover:bg-[#f0f4fb] rounded-md transition-colors"
                         >
                           {sub.label}
@@ -238,7 +241,7 @@ export default function Nav() {
               ) : (
                 <Link
                   key={item.label}
-                  to={item.href}
+                  to={slash(item.href)}
                   className="px-3 py-3 text-sm font-medium text-gray-700 hover:text-[#003087] hover:bg-[#f0f4fb] rounded-md transition-colors"
                 >
                   {item.label}

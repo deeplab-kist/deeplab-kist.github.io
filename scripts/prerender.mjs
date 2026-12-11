@@ -37,7 +37,7 @@ async function write(route, file) {
   // Large pictures embedded in the overview figure come with the script; no need to send them twice
   const body = page.body.replace(/data:image\/[\w+]+;base64,[A-Za-z0-9+/=]{2000,}/g, 'data:,')
   const html = template
-    .replace('<html lang="en">', `<html lang="${page.lang}">`)
+    .replace('<html lang="ko">', `<html lang="${page.lang}">`)
     .replace('</head>', () => `  ${page.head}\n    ${page.file ? preloads(page.file) : ''}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
   if (!html.includes(body)) throw new Error(`${route}: #root not found in index.html`)

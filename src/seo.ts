@@ -22,9 +22,9 @@ export interface PageMeta {
 }
 
 const HOME: PageMeta = {
-  title: 'DEEP Lab | KIST 유정근 박사 연구실 — 후막 전극·건식 공정',
+  title: 'KIST DEEP Lab(딥랩) 유정근 박사 연구실 · 후막 전극 · 건식 전극',
   description:
-    "KIST 에너지저장연구센터 유정근 박사 연구실(DEEP Lab): 후막 전극, 건식 전극 공정, 비불소계 바인더, 도전재, 디지털 트윈. Dr. Jung-Keun Yoo's lab at KIST: wet and dry thick electrodes, binders, conductive additives and digital twins.",
+    'KIST 에너지저장연구센터 유정근 박사 연구실(DEEP Lab). 리튬이차전지 후막 전극, 건식 전극 공정, CNT 도전재, 비불소계 바인더, DEM 시뮬레이션과 전극 디지털 트윈을 연구합니다. Thick and dry electrodes, conductive additives, fluorine-free binders.',
 }
 
 // One description of Dr. Yoo for search engines, on /pi and /team
@@ -39,18 +39,19 @@ const PERSON = {
   jobTitle: ['책임연구원', 'Principal Researcher'],
   url: `${SITE_URL}/pi/`,
   image: abs(PI_DATA.photo),
-  worksFor: {
+  email: `mailto:${PI_DATA.email}`,
+  worksFor: { '@id': `${SITE_URL}/#org` },
+  affiliation: {
     '@type': 'ResearchOrganization',
     name: '한국과학기술연구원 에너지저장연구센터',
     alternateName: 'KIST Energy Storage Research Center',
     parentOrganization: { '@type': 'Organization', name: '한국과학기술연구원 (KIST)', alternateName: 'Korea Institute of Science and Technology', url: 'https://www.kist.re.kr/' },
   },
-  affiliation: { '@type': 'ResearchOrganization', name: 'DEEP Lab, KIST', url: `${SITE_URL}/` },
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'KAIST' },
     { '@type': 'CollegeOrUniversity', name: 'Yonsei University' },
   ],
-  knowsAbout: ['건식 전극', '후막 전극', '비불소계 바인더', '도전재', '디지털 트윈', 'Dry electrode processing', 'Thick electrodes', 'Fluorine-free binders', 'Conductive additives', 'Digital twin', 'Lithium-ion batteries'],
+  knowsAbout: ['건식 전극', '후막 전극', '도전재', '바인더', '비불소계 바인더', 'DEM 시뮬레이션', '전극 디지털 트윈', 'Dry electrode processing', 'Thick electrodes', 'Fluorine-free binders', 'Conductive additives', 'Digital twin', 'Lithium-ion batteries'],
   sameAs: [PI_DATA.orcid, 'https://scholar.google.com/citations?user=tZx98QoAAAAJ'],
 }
 
@@ -78,22 +79,48 @@ const named = (name: string, description: string, rest: Partial<PageMeta> = {}):
 const PAGES: Record<string, PageMeta> = {
   '/': HOME,
   '/research': named('Research Overview', 'How DEEP Lab connects materials, process, electrode and cell, and digital twins to engineer thick battery electrodes.'),
-  '/research/areas': named('Research Areas', 'Wet and dry thick-electrode processing, conductive additives, fluorine-free binders, digital twins and non-flammable batteries at DEEP Lab, KIST.'),
+  '/research/areas': {
+    title: '연구분야 · 후막 전극, 건식 전극, 도전재, 바인더 · KIST DEEP Lab',
+    description: '후막 슬러리, 건식 전극, CNT 도전재, 비불소계 바인더, 디지털 트윈 등 DEEP Lab의 연구분야. Wet and dry thick electrodes, conductive additives, fluorine-free binders, digital twins and non-flammable batteries at DEEP Lab, KIST.',
+  },
   '/team': named('Our Team', 'Dr. Jung-Keun Yoo (유정근), researchers, students and alumni of DEEP Lab at the KIST Energy Storage Research Center.', { jsonLd: PERSON }),
   '/pi': {
-    title: '유정근 박사 (Jung-Keun Yoo) | KIST 에너지저장연구센터 DEEP Lab',
-    description: 'KIST 에너지저장연구센터 책임연구원 유정근 박사(Jung-Keun Yoo) 소개: 약력, 연구 분야(건식·습식 후막 전극, 디지털 트윈, 비불소계 바인더), 수상과 논문.',
+    title: '유정근 박사 Jung-Keun Yoo · KIST 책임연구원 · DEEP Lab',
+    description: 'KIST 에너지저장연구센터 책임연구원 유정근 박사(Jung-Keun Yoo). 후막·건식 전극, 도전재·바인더, 전극 디지털 트윈 연구. 경력, 학력, 주요 논문, 수상.',
     lang: 'ko',
     image: PI_DATA.photo,
     jsonLd: PERSON,
   },
-  '/publications': named('Publications', 'Selected papers from DEEP Lab, KIST, on thick electrodes, dry processing, binders and conductive additives for batteries.', { jsonLd: ARTICLES }),
-  '/gallery': named('Gallery', 'Conferences, awards, visits and lab life at DEEP Lab, KIST.'),
-  '/contact': named('Contact', 'How to reach and visit DEEP Lab at KIST, Seoul, and how to ask about collaboration. 오시는 길과 협력 문의'),
+  '/publications': {
+    title: '논문 Publications · 유정근 박사 DEEP Lab KIST',
+    description: '후막 전극, 건식 공정, 바인더, 도전재 관련 유정근 박사 연구실의 주요 논문. Selected papers from DEEP Lab, KIST, on thick electrodes, dry processing, binders and conductive additives.',
+    jsonLd: ARTICLES,
+  },
+  '/gallery': {
+    title: 'Gallery & News · 언론 보도 · KIST DEEP Lab 유정근 박사 연구실',
+    description: 'KIST DEEP Lab(유정근 박사 연구실)의 언론 보도, 학회, 수상, 방문, 연구실 생활. 건식 전극 제조 시간 단축, 비불소계 바인더 개발 보도. Press coverage, conferences, awards and lab life.',
+  },
+  '/contact': {
+    title: '오시는 길·협력 문의 · KIST DEEP Lab',
+    description: '서울특별시 성북구 화랑로14길 5 KIST L5동. 공동연구, 기술이전, 장비 활용 문의. How to reach and visit DEEP Lab at KIST, Seoul.',
+  },
   '/join': named('구성원 모집', 'KIST 에너지저장연구센터 DEEP Lab에서 함께 연구할 석사·박사과정 학생, 인턴, 박사후연구원을 모집합니다.', { image: joinImage, lang: 'ko' }),
 }
 
 for (const a of RESEARCH_AREAS) PAGES[`/research/areas/${a.id}`] = named(a.title, a.lead, { image: a.image })
+// Korean-first titles for the main research areas; their own English lead follows the Korean description
+const AREA_KO: Record<string, [string, string]> = {
+  'dry-electrode': ['건식 전극 공정 Dry Electrode · KIST DEEP Lab 유정근', '용매 없는 건식 공정으로 10 mAh cm⁻² 고로딩 전극. PTFE 섬유화, ABC 복합 분말, 압출 연속 공정.'],
+  'conductive-additives': ['CNT 도전재 분산 Conductive Additive · KIST DEEP Lab', '후막 전극용 CNT·카본블랙 도전재 분산과 도전 네트워크 설계.'],
+  'fluorine-free': ['비불소계 바인더 Fluorine-Free Binder · KIST DEEP Lab', 'PVDF를 대체하는 비불소계 양극 바인더 개발. 하이니켈, LCO, LFP 양극에 적용합니다.'],
+  'digital-twin': ['전극 디지털 트윈·DEM 시뮬레이션 · KIST DEEP Lab', 'DEM(이산요소법)으로 혼합·니딩·압연을 해석하고 3차원 전극 디지털 트윈으로 구조와 성능을 예측합니다.'],
+  'thick-slurry': ['후막 전극 고농도 슬러리 Thick Electrode · KIST DEEP Lab', '고농도(고형분) 슬러리로 만드는 후막(고로딩) 전극의 도전재·바인더 분포 제어.'],
+}
+for (const [id, [title, ko]] of Object.entries(AREA_KO)) {
+  const a = RESEARCH_AREAS.find((x) => x.id === id)
+  if (!a) throw new Error(`seo.ts: no research area ${id}`)
+  PAGES[`/research/areas/${id}`] = { title, description: `${ko} ${a.lead}`, image: a.image }
+}
 for (const t of RESEARCH_TOPICS) PAGES[`/research/areas/${t.id}`] = named(t.title, t.lead, { image: t.preview })
 for (const n of NEWS) PAGES[`/gallery/${n.slug}`] = named(n.title, n.excerpt, { image: n.photos[0]?.src, unlisted: n.slug.includes('birthday') }) // birthdays carry people's names
 

@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { PUBLICATIONS } from '../data'
+import { PUBLICATIONS, PRESS } from '../data'
 import HeroPattern from './HeroPattern'
 import Authors, { AuthorMarks } from './Authors'
 
@@ -68,7 +68,7 @@ export default function DetailLayout(p: DetailLayoutProps) {
             ← {p.back.label}
           </Link>
           <p className="text-[12px] md:text-[13px] font-bold tracking-[0.14em] uppercase text-[#67e8f9] mb-3">{p.eyebrow}</p>
-          <h1 className="text-[28px] md:text-[42px] font-bold text-white leading-[1.2] tracking-[-0.02em] text-balance">{p.title}</h1>
+          <h1 className="text-[28px] md:text-[42px] font-bold text-white leading-[1.2] tracking-[-0.02em] text-balance">{p.title}{p.ko && <span lang="ko" className="block mt-2 text-[17px] md:text-[22px] font-semibold text-blue-200 tracking-normal">{p.ko.title}</span>}</h1>
           <ul className="mt-6 md:mt-8 flex flex-col md:flex-row md:flex-wrap gap-2.5 md:gap-2">
             {p.highlights.map((h) => (
               <li key={h} className="md:rounded-full md:border md:border-white/20 md:bg-white/[0.08] md:px-3.5 md:py-2 flex items-center gap-2 text-[14px] md:text-[13px] text-blue-50 leading-snug">
@@ -109,7 +109,7 @@ export default function DetailLayout(p: DetailLayoutProps) {
               )}
               {p.ko && (
                 <div lang="ko" className="mt-5 md:mt-6 pt-4 md:pt-5 border-t border-[#003087]/10">
-                  <p className="text-[12px] font-bold tracking-[0.08em] text-[#003087] mb-1.5">국문 요약 · {p.ko.title}</p>
+                  <h2 className="text-[12px] font-bold tracking-[0.08em] text-[#003087] mb-1.5">국문 요약 · {p.ko.title}</h2>
                   <p className="text-[14.5px] md:text-[15px] text-gray-600 leading-relaxed break-keep">{p.ko.text}</p>
                 </div>
               )}
@@ -163,8 +163,8 @@ export default function DetailLayout(p: DetailLayoutProps) {
             {pubs.length ? (
               <div className="space-y-3 md:space-y-4">
                 {pubs.map((pub) => (
+                  <div key={pub.id}>
                   <a
-                    key={pub.id}
                     href={pub.link}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -177,6 +177,20 @@ export default function DetailLayout(p: DetailLayoutProps) {
                     <h3 className="text-[15px] md:text-[17px] font-semibold text-gray-900 group-hover:text-[#003087] leading-snug text-pretty mb-2">{pub.title}</h3>
                     <p className="text-[13px] text-gray-500 leading-relaxed"><Authors text={pub.authors} /></p>
                   </a>
+                  {PRESS.filter((x) => x.paperId === pub.id).map((x) => (
+                    <p key={x.id} lang="ko" className="mt-2 px-1 text-[13px] text-gray-500 break-keep">
+                      <span className="font-semibold text-gray-600">언론 보도</span>{' '}
+                      {x.articles.map((a, i) => (
+                        <span key={a.href}>
+                          {i > 0 && <span className="mx-1.5 text-gray-300">·</span>}
+                          <a href={a.href} target="_blank" rel="noopener noreferrer" className="text-[#003087] hover:underline">{a.outlet} ↗</a>
+                        </span>
+                      ))}
+                      <span className="mx-1.5 text-gray-300">·</span>
+                      <Link to="/gallery/" className="text-[#003087] hover:underline">요약 보기</Link>
+                    </p>
+                  ))}
+                  </div>
                 ))}
                 <AuthorMarks />
               </div>

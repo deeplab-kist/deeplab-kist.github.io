@@ -149,6 +149,10 @@ function LocationSection() {
                 5 Hwarang-ro 14-gil, Seongbuk-gu<br />
                 Seoul 02792, Republic of Korea
               </p>
+              <p lang="ko" className="mt-3 text-gray-600 leading-relaxed text-sm break-keep">
+                (02792) 서울특별시 성북구 화랑로14길 5<br />
+                한국과학기술연구원(KIST) L5동 DEEP Lab
+              </p>
             </div>
 
             {/* Contact details */}

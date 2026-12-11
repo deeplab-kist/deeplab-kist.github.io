@@ -473,7 +473,7 @@ export function PISection({ onProfilePage = false }: { onProfilePage?: boolean }
                   to="/pi"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-gray-200 text-gray-600 text-[12px] font-medium hover:border-[#003087]/30 hover:text-[#003087] transition-all duration-200"
                 >
-                  PROFILE · 박사님 소개 →
+                  PI 소개 →
                 </Link>
               )}
             </div>

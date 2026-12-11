@@ -83,7 +83,7 @@ export default function NewsDetail() {
         <div className="max-w-screen-md mx-auto px-6 lg:px-10 text-center">
           <p className="text-gray-500 mb-6">This news item could not be found.</p>
           <Link to="/gallery" className="text-[#003087] font-semibold hover:underline">
-            ← Back to Gallery
+            ← Back to Gallery &amp; News
           </Link>
         </div>
       </section>
@@ -99,7 +99,7 @@ export default function NewsDetail() {
           to="/gallery"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-[#003087] transition-colors duration-150 mb-8"
         >
-          ← Back to Gallery
+          ← Back to Gallery &amp; News
         </Link>
 
         <div className="flex items-center gap-3 mb-4">

@@ -664,6 +664,45 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   },
 ]
 
+// Press coverage of the lab's papers. Our own summary in Korean, links to the articles.
+// Pictures come from the paper (our figure), not from the newspapers.
+export interface PressItem {
+  id: string
+  date: string // YYYY-MM-DD
+  title: string
+  summary: string
+  paperId: string // PUBLICATIONS id; the card shows that paper's figure and research pages link it
+  articles: { outlet: string; title: string; href: string }[]
+}
+
+export const PRESS: PressItem[] = [
+  {
+    id: 'press-2026-dry-electrode-aem',
+    date: '2026-02-13',
+    title: 'POSTECH·UNIST·KIST 공동연구, 건식 전극 제조 시간 4분의 1로',
+    summary:
+      '포스텍 박규영 교수팀이 UNIST 정경민 교수, KIST 에너지저장연구센터 유정근 박사와 함께 활물질 표면에 탄소나노튜브(CNT)를 입혀 건식 전극의 니딩 공정을 75% 이상 단축했습니다. 바인더 사용량은 10분의 1 수준으로 줄고 전극 강도는 최대 3배 이상 높아졌으며, 1Ah 파우치형 배터리를 만들어 양산 가능성도 확인했습니다. (Advanced Energy Materials, 2026)',
+    paperId: 'p2',
+    articles: [
+      { outlet: '뉴스1', title: '포스텍 "건식 전극 니딩 공정 제어" 배터리 제조시간 4분의 1로', href: 'https://www.news1.kr/local/daegu-gyeongbuk/6072859' },
+      { outlet: '헬로디디', title: '빵 반죽하듯 배터리 재료 섞었더니···제작 속도 4배·강도 3배 향상', href: 'https://www.hellodd.com/news/articleView.html?idxno=110856' },
+      { outlet: '경북도민일보', title: "친환경배터리 제조신기술 개발 성공 '속도 4배↑ 강도 3배↑'", href: 'https://v.daum.net/v/20260214094258150' },
+    ],
+  },
+  {
+    id: 'press-2024-fluorine-free-binder-afm',
+    date: '2024-09-10',
+    title: 'KERI·KIST·성균관대, PVDF를 대체하는 비불소계 바인더 개발',
+    summary:
+      '한국전기연구원(KERI) 임현균·강동준 박사팀이 KIST 유정근 박사, 성균관대 김종순 교수 연구팀과 공동연구로 실록산(siloxane)을 활용한 양극용 바인더를 개발했습니다. 완전지(full cell) 시험에서 기존 PVDF 바인더보다 1.4배 이상 높은 수명 안정성을 보였으며, 불소를 쓰지 않아 EU에서 논의 중인 PVDF 규제에 대응할 수 있는 기술입니다. (Advanced Functional Materials, 2024)',
+    paperId: 'p6',
+    articles: [
+      { outlet: '전기신문', title: 'EU 환경규제 넘는 ‘PVDF 대체 배터리 바인더’, 국내서 나왔다!', href: 'https://www.electimes.com/news/articleView.html?idxno=342957' },
+      { outlet: '일요신문', title: 'EU 환경규제 넘는 ‘PVDF 대체 배터리 바인더’ 국내서 나와', href: 'https://www.ilyo.co.kr/?ac=article_view&entry_id=478713' },
+    ],
+  },
+]
+
 // Link label for an area or topic id
 export function researchLink(id: string) {
   const x = [...RESEARCH_AREAS, ...RESEARCH_TOPICS].find((a) => a.id === id)

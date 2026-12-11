@@ -16,5 +16,5 @@ export async function render(path: string) {
       <App />
     </StaticRouter>,
   )
-  return { body, head: headTags(path), lang: metaFor(path).lang ?? 'en', file: page?.file }
+  return { body, head: headTags(path), lang: metaFor(path).lang ?? 'ko', file: page?.file }
 }
