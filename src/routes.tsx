@@ -29,11 +29,12 @@ export const PI = page('src/pages/PI.tsx', () => import('./pages/PI'))
 export const Team = page('src/pages/Team.tsx', () => import('./pages/Team'))
 export const Publications = page('src/pages/Publications.tsx', () => import('./pages/Publications'))
 export const News = page('src/pages/News.tsx', () => import('./pages/News'))
+export const Press = page('src/pages/Press.tsx', () => import('./pages/Press'))
 export const NewsDetail = page('src/pages/NewsDetail.tsx', () => import('./pages/NewsDetail'))
 export const Contact = page('src/pages/Contact.tsx', () => import('./pages/Contact'))
 export const Join = page('src/pages/Join.tsx', () => import('./pages/Join'))
 
-const ALL = [Home, ResearchOverview, Research, ResearchAreaDetail, Team, PI, Publications, News, NewsDetail, Contact, Join]
+const ALL = [Home, ResearchOverview, Research, ResearchAreaDetail, Team, PI, Publications, News, NewsDetail, Press, Contact, Join]
 
 /** The page shown at a path (without the base), so its file can be fetched before the first paint */
 export function pageAt(path: string): Page | undefined {
@@ -46,6 +47,7 @@ export function pageAt(path: string): Page | undefined {
   if (path === '/publications') return Publications
   if (path === '/gallery') return News
   if (path.startsWith('/gallery/')) return NewsDetail
+  if (path === '/news') return Press
   if (path === '/contact') return Contact
   if (path === '/join') return Join
 }

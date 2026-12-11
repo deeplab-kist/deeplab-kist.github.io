@@ -97,8 +97,13 @@ const PAGES: Record<string, PageMeta> = {
     jsonLd: ARTICLES,
   },
   '/gallery': {
-    title: 'Gallery & News · 언론 보도 · KIST DEEP Lab 유정근 박사 연구실',
-    description: 'KIST DEEP Lab(유정근 박사 연구실)의 언론 보도, 학회, 수상, 방문, 연구실 생활. 건식 전극 제조 시간 단축, 비불소계 바인더 개발 보도. Press coverage, conferences, awards and lab life.',
+    title: 'Gallery 갤러리 · KIST DEEP Lab 유정근 박사 연구실',
+    description: 'KIST DEEP Lab(유정근 박사 연구실)의 학회 발표, 수상, 방문, 연구실 생활. Conferences, awards, visits and lab life at DEEP Lab, KIST.',
+  },
+  '/news': {
+    title: 'News 언론 보도 · KIST DEEP Lab 유정근 박사 연구실',
+    description: 'KIST DEEP Lab(유정근 박사 연구실) 연구 성과 언론 보도: 건식 전극 제조 시간 단축(Advanced Energy Materials), PVDF 대체 비불소계 바인더(Advanced Functional Materials). 기사 요약과 원문 링크.',
+    lang: 'ko',
   },
   '/contact': {
     title: '오시는 길·협력 문의 · KIST DEEP Lab',

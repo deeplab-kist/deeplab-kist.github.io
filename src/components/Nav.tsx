@@ -17,12 +17,17 @@ const TEAM_DROPDOWN = [
   { label: 'Alumni', href: '/team?section=alumni' },
 ]
 
+const GALLERY_DROPDOWN = [
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'News', href: '/news' },
+]
+
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Research', href: '/research', dropdown: RESEARCH_DROPDOWN },
   { label: 'Our Team', href: '/team', dropdown: TEAM_DROPDOWN },
   { label: 'Publications', href: '/publications' },
-  { label: 'Gallery & News', href: '/gallery' },
+  { label: 'Gallery & News', href: '/gallery', dropdown: GALLERY_DROPDOWN },
   { label: 'Contact', href: '/contact' },
 ]
 

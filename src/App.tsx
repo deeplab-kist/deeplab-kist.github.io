@@ -3,7 +3,7 @@ import { Suspense, useEffect } from 'react'
 import NotFound from './pages/NotFound'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
-import { Contact, Home, Join, News, NewsDetail, Publications, Research, ResearchAreaDetail, ResearchOverview, Team, PI } from './routes'
+import { Contact, Home, Join, News, NewsDetail, Press, Publications, Research, ResearchAreaDetail, ResearchOverview, Team, PI } from './routes'
 import { metaFor } from './seo'
 import { RESEARCH_PILLARS } from './data/researchPillars'
 
@@ -17,7 +17,7 @@ function PageTitle() {
   return null
 }
 
-// The Gallery used to live at /news; old links keep working.
+// Gallery entries used to live at /news/<slug>; old links keep working. /news itself is now the press page.
 function GalleryRedirect() {
   const { slug } = useParams()
   return <Navigate to={`/gallery/${slug}`} replace />
@@ -48,7 +48,7 @@ export default function App() {
             <Route path="/publications" element={<Publications />} />
             <Route path="/gallery" element={<News />} />
             <Route path="/gallery/:slug" element={<NewsDetail />} />
-            <Route path="/news" element={<Navigate to="/gallery" replace />} />
+            <Route path="/news" element={<Press />} />
             <Route path="/news/:slug" element={<GalleryRedirect />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/join" element={<Join />} />

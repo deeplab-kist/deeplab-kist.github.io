@@ -343,14 +343,14 @@ function LatestGallery() {
       >
         <div className="flex items-end justify-between mb-8 md:mb-12">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Gallery &amp; News</p>
+            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#003087] mb-3">Gallery</p>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Latest from the Lab</h2>
           </div>
           <Link
             to="/gallery"
             className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-[#003087] hover:gap-3 transition-all duration-200"
           >
-            Gallery &amp; News
+            View Gallery
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -408,7 +408,7 @@ function LatestGallery() {
         </div>
 
         <div className="md:hidden text-center mt-8">
-          <Link to="/gallery" className="text-sm font-medium text-[#003087]">Gallery &amp; News →</Link>
+          <Link to="/gallery" className="text-sm font-medium text-[#003087]">View Gallery →</Link>
         </div>
       </div>
     </section>

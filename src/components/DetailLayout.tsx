@@ -187,7 +187,7 @@ export default function DetailLayout(p: DetailLayoutProps) {
                         </span>
                       ))}
                       <span className="mx-1.5 text-gray-300">·</span>
-                      <Link to="/gallery/" className="text-[#003087] hover:underline">요약 보기</Link>
+                      <Link to="/news/" className="text-[#003087] hover:underline">요약 보기</Link>
                     </p>
                   ))}
                   </div>
