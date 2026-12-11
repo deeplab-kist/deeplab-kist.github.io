@@ -93,7 +93,7 @@ export default function Nav() {
                   return (
                     <div key={item.label} className="relative" data-nav-dropdown>
                       <button
-                        className={`nav-link group flex items-center gap-1 px-4 py-2 text-[14px] font-medium transition-colors duration-150 ${
+                        className={`nav-link group flex items-center gap-1 px-3 xl:px-4 py-2 whitespace-nowrap text-[14px] font-medium transition-colors duration-150 ${
                           isActive ? 'text-[#003087]' : 'text-gray-600 hover:text-[#003087]'
                         }`}
                         onClick={() => setOpenDropdown(isOpen ? null : item.label)}
@@ -146,7 +146,7 @@ export default function Nav() {
                   <Link
                     key={item.label}
                     to={slash(item.href)}
-                    className={`group px-4 py-2 text-[14px] font-medium transition-colors duration-150 ${
+                    className={`group px-3 xl:px-4 py-2 whitespace-nowrap text-[14px] font-medium transition-colors duration-150 ${
                       isActive ? 'text-[#003087]' : 'text-gray-600 hover:text-[#003087]'
                     }`}
                   >
