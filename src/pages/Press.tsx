@@ -77,8 +77,8 @@ export default function Press() {
           <h1 className="text-[28px] md:text-4xl font-bold text-white mb-4">
             News <span lang="ko" className="block md:inline text-[18px] md:text-2xl font-semibold text-blue-200 md:ml-2">언론 보도</span>
           </h1>
-          <p lang="ko" className="text-blue-200 max-w-2xl leading-relaxed break-keep">
-            KIST DEEP Lab(유정근 박사 연구실)의 연구 성과를 다룬 기사입니다. 기사마다 짧은 요약과 원문 링크, 관련 논문과 연구분야를 함께 정리했습니다.
+          <p className="text-blue-200 max-w-2xl leading-relaxed text-pretty">
+            Research from the Digital Engineering for Electrode Processing Laboratory in the press: a short summary of each story, with the original articles and the related paper.
           </p>
         </div>
       </section>
