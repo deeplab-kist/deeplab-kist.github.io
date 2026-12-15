@@ -7,7 +7,7 @@ import joinImage from './imports/hero-slide-3-join-us.jpg'
 // and link previews (KakaoTalk, Slack …) read. New research or gallery entries are picked up by themselves.
 
 // The public address. If the domain ever changes, change it here only.
-export const SITE_URL = 'https://deeplab-kist.github.io'
+export const SITE_URL = 'https://deeplab-kist.com'
 
 const DEFAULT_IMAGE = 'og-image-v3.jpg' // in /public, 1200×630
 
@@ -86,7 +86,7 @@ const PAGES: Record<string, PageMeta> = {
   '/team': named('Our Team', 'Dr. Jung-Keun Yoo (유정근), researchers, students and alumni of DEEP Lab at the KIST Energy Storage Research Center.', { jsonLd: PERSON }),
   '/pi': {
     title: '유정근 박사 Jung-Keun Yoo · KIST 책임연구원 · DEEP Lab',
-    description: 'KIST 에너지저장연구센터 책임연구원 유정근 박사(Jung-Keun Yoo). 후막·건식 전극, 도전재·바인더, 전극 디지털 트윈 연구. 경력, 학력, 주요 논문, 수상.',
+    description: 'KIST 유정근 박사(Jung-Keun Yoo), 한국과학기술연구원 에너지저장연구센터 책임연구원. 후막·건식 전극, 도전재·바인더, 전극 디지털 트윈 연구. 경력, 학력, 주요 논문, 수상.',
     lang: 'ko',
     image: PI_DATA.photo,
     jsonLd: PERSON,
