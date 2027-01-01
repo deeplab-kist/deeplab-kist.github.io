@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 import { NEWS, newsBadge } from '../data'
 import HeroPattern from '../components/HeroPattern'
 
 const CATEGORIES = ['All', 'Research', 'Awards', 'Lab life']
+const PAGE_SIZE = 9
 
 function PageHeader() {
   return (
@@ -33,7 +34,7 @@ function NewsGrid({ items }: { items: typeof NEWS }) {
   return (
     <div
       ref={ref}
-      className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 transition-all duration-700 ${
+      className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 transition-all duration-700 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
     >
@@ -46,7 +47,7 @@ function NewsGrid({ items }: { items: typeof NEWS }) {
             className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
           >
             {/* Photo */}
-            <div className="relative h-48 bg-gray-100 overflow-hidden">
+            <div className="relative h-56 bg-gray-100 overflow-hidden">
               {item.photos[0] ? (
                 <img
                   src={item.photos[0].src}
@@ -93,10 +94,60 @@ function NewsGrid({ items }: { items: typeof NEWS }) {
   )
 }
 
+function Pagination({ page, pageCount, onChange }: { page: number; pageCount: number; onChange: (page: number) => void }) {
+  if (pageCount <= 1) return null
+  const arrow =
+    'w-9 h-9 rounded border border-gray-200 bg-white text-gray-600 hover:border-[#003087]/30 hover:text-[#003087] disabled:opacity-40 disabled:pointer-events-none transition-colors duration-150'
+  return (
+    <nav aria-label="Gallery pages" className="mt-10 md:mt-14 flex items-center justify-center gap-2 flex-wrap">
+      <button onClick={() => onChange(page - 1)} disabled={page === 1} aria-label="Previous page" className={arrow}>
+        ‹
+      </button>
+      {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
+        <button
+          key={n}
+          onClick={() => onChange(n)}
+          aria-label={`Page ${n}`}
+          aria-current={n === page ? 'page' : undefined}
+          className={`w-9 h-9 rounded text-sm font-medium transition-colors duration-150 ${
+            n === page
+              ? 'bg-[#003087] text-white shadow-sm'
+              : 'bg-white border border-gray-200 text-gray-600 hover:border-[#003087]/30 hover:text-[#003087]'
+          }`}
+        >
+          {n}
+        </button>
+      ))}
+      <button onClick={() => onChange(page + 1)} disabled={page === pageCount} aria-label="Next page" className={arrow}>
+        ›
+      </button>
+    </nav>
+  )
+}
+
 export default function News() {
-  const [activeCategory, setActiveCategory] = useState('All')
+  // Category and page live in the address (/gallery?category=Awards&page=2), so the
+  // browser's Back button returns to the same page after opening a card.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const categoryParam = searchParams.get('category') ?? 'All'
+  const activeCategory = CATEGORIES.includes(categoryParam) ? categoryParam : 'All'
+  const listRef = useRef<HTMLDivElement>(null)
 
   const filtered = activeCategory === 'All' ? NEWS : NEWS.filter((n) => n.category === activeCategory)
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const page = Math.min(pageCount, Math.max(1, Math.floor(Number(searchParams.get('page'))) || 1))
+  const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+
+  const show = (category: string, nextPage: number) => {
+    const params: Record<string, string> = {}
+    if (category !== 'All') params.category = category
+    if (nextPage > 1) params.page = String(nextPage)
+    setSearchParams(params)
+  }
+  const goToPage = (n: number) => {
+    show(activeCategory, n)
+    listRef.current?.scrollIntoView({ block: 'start' })
+  }
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -106,7 +157,7 @@ export default function News() {
     <>
       <PageHeader />
       <section className="py-12 md:py-20" style={{ backgroundColor: '#F8F9FA' }}>
-        <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
+        <div ref={listRef} className="max-w-screen-xl mx-auto px-6 lg:px-10 scroll-mt-28">
           {/* Category filter */}
           <div className="flex items-center justify-between mb-7 md:mb-10 flex-wrap gap-4">
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-gray-400">
@@ -116,7 +167,7 @@ export default function News() {
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => show(cat, 1)}
                   className={`px-4 py-1.5 rounded text-sm font-medium transition-all duration-150 ${
                     activeCategory === cat
                       ? 'bg-[#003087] text-white shadow-sm'
@@ -130,7 +181,10 @@ export default function News() {
           </div>
 
           {filtered.length > 0 ? (
-            <NewsGrid items={filtered} />
+            <>
+              <NewsGrid key={`${activeCategory}-${page}`} items={pageItems} />
+              <Pagination page={page} pageCount={pageCount} onChange={goToPage} />
+            </>
           ) : (
             <div className="text-center py-12 md:py-20 text-gray-400 text-sm">Nothing in this category yet.</div>
           )}
