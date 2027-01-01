@@ -746,6 +746,15 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   {
+    id: 13,
+    slug: 'jiwon-woo-student-presentation-award-kecs-fall-2026',
+    category: 'Awards',
+    date: 'December 29, 2026',
+    title: 'Jiwon Woo Wins Student Presentation Award at KECS Fall 2026',
+    excerpt: "Congratulations to Jiwon Woo on receiving the Excellence Award (우수상) in the Student Presentation Competition at the Korean Electrochemical Society 2026 Fall Meeting (ICC Jeju) for 'Investigating the Role of PTFE Fibrillation in Translating Processing Conditions into Dry Electrode Structure and Performance for Lithium-Ion Batteries.'",
+    photos: [{ src: awardsJiwonWooKecsFall2026, fit: 'contain' }],
+  },
+  {
     id: 12,
     slug: 'deep-lab-celebration-dinner-2026',
     category: 'Lab life',
@@ -753,15 +762,6 @@ export const NEWS: NewsItem[] = [
     title: 'DEEP Lab Celebration Dinner',
     excerpt: "The lab got together for dinner and cake to celebrate Sangwon Lee's master's graduation and Jiback Cho's new position at LG Energy Solution. Congratulations to you both!",
     photos: [{ src: labLifeFarewellDinner1, fit: 'contain' }, { src: labLifeFarewellDinner2, fit: 'contain' }],
-  },
-  {
-    id: 13,
-    slug: 'jiwon-woo-student-presentation-award-kecs-fall-2026',
-    category: 'Awards',
-    date: 'November 18–20, 2026',
-    title: 'Jiwon Woo Wins Student Presentation Award at KECS Fall 2026',
-    excerpt: "Congratulations to Jiwon Woo on receiving the Excellence Award (우수상) in the Student Presentation Competition at the Korean Electrochemical Society 2026 Fall Meeting (ICC Jeju) for 'Investigating the Role of PTFE Fibrillation in Translating Processing Conditions into Dry Electrode Structure and Performance for Lithium-Ion Batteries.'",
-    photos: [{ src: awardsJiwonWooKecsFall2026, fit: 'contain' }],
   },
   {
     id: 10,
