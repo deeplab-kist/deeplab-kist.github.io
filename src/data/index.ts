@@ -751,7 +751,7 @@ export const NEWS: NewsItem[] = [
     category: 'Lab life',
     date: 'December 17, 2026',
     title: 'DEEP Lab Celebration Dinner',
-    excerpt: 'Sangwon Lee: M.S. graduation · Jiback Cho: joining LG Energy Solution',
+    excerpt: "The lab got together for dinner and cake to celebrate Sangwon Lee's master's graduation and Jiback Cho's new position at LG Energy Solution. Congratulations to you both!",
     photos: [{ src: labLifeFarewellDinner1, fit: 'contain' }, { src: labLifeFarewellDinner2, fit: 'contain' }],
   },
   {
