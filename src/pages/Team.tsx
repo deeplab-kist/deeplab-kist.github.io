@@ -61,7 +61,6 @@ const PHD_INTEGRATED: Member[] = [
 const RESEARCH_INTERN: Member[] = [
   { nameKo: '신유영', nameEn: 'Yuyeong Shin', role: 'Research Intern', photo: shinYuyeongPhoto, research: 'Dry Electrode Cathode', email: 'youyeong.shin@kist.re.kr' },
   { nameKo: '김성래', nameEn: 'Seongrae Kim', role: 'Research Intern', photo: kimSeongraePhoto, research: 'Wet Electrode Cathode', email: '0926353@kist.re.kr' },
-  { nameKo: '조지백', nameEn: 'Jiback Cho', role: 'Research Intern', photo: choJibackPhoto, research: 'Dry Electrode Cathode', email: 'zeebaek@kist.re.kr' },
 ]
 
 const MASTERS_STUDENTS: Member[] = [
@@ -84,6 +83,7 @@ const ALUMNI_GRAD_POSTDOC: Member[] = [
 ]
 
 const ALUMNI_RESEARCH_INTERN: Member[] = [
+  { nameKo: '조지백', nameEn: 'Jiback Cho', role: 'Research Intern', photo: choJibackPhoto, research: 'Dry Electrode Cathode', job: 'LG Energy Solution' },
   { nameKo: '박병진', nameEn: 'Byeongjin Park', role: 'Research Intern', photo: parkByeongjinPhoto, research: 'Dry Electrode Cathode' },
   { nameKo: '황영근', nameEn: 'Younggeun Hwang', role: 'Research Intern', photo: hwangYounggeunPhoto, research: 'LFP Cathode Binder', job: 'LG Chem' },
 ]

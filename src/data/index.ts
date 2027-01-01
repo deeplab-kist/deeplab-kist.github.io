@@ -54,6 +54,7 @@ import researchVietnamDeputyPmVisit2 from '../imports/research-vietnam-deputy-pm
 import researchVietnamDeputyPmVisit3 from '../imports/research-vietnam-deputy-pm-visit-3.jpg'
 import galleryKwonAdvsPaper from '../imports/gallery-kwon-advs-paper.jpg'
 import awardsJiwonWooPoster2026 from '../imports/awards-jiwon-woo-poster-2026.jpg'
+import awardsJiwonWooKecsFall2026 from '../imports/awards-jiwon-woo-kecs-fall-2026.jpg'
 import kecsFall20261Group from '../imports/kecs-fall-2026-1-group.jpg'
 import kecsFall20262JiwonTalk from '../imports/kecs-fall-2026-2-jiwon-talk.jpg'
 import kecsFall20263JiwonTalk from '../imports/kecs-fall-2026-3-jiwon-talk.jpg'
@@ -65,6 +66,8 @@ import kcers2026YooInvited2 from '../imports/kcers-2026-yoo-invited-2.jpg'
 import kcers2026YooInvitedAbstract from '../imports/kcers-2026-yoo-invited-abstract.jpg'
 import labLifeKistAutumnFesta1 from '../imports/lab-life-kist-autumn-festa-1.jpg'
 import labLifeKistAutumnFesta2 from '../imports/lab-life-kist-autumn-festa-2.jpg'
+import labLifeFarewellDinner1 from '../imports/lab-life-farewell-dinner-2026-1.jpg'
+import labLifeFarewellDinner2 from '../imports/lab-life-farewell-dinner-2026-2.jpg'
 
 export interface Publication {
   id: string
@@ -742,6 +745,24 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  {
+    id: 12,
+    slug: 'deep-lab-celebration-dinner-2026',
+    category: 'Lab life',
+    date: 'December 17, 2026',
+    title: 'DEEP Lab Celebration Dinner',
+    excerpt: 'Sangwon Lee: M.S. graduation · Jiback Cho: joining LG Energy Solution',
+    photos: [{ src: labLifeFarewellDinner1, fit: 'contain' }, { src: labLifeFarewellDinner2, fit: 'contain' }],
+  },
+  {
+    id: 13,
+    slug: 'jiwon-woo-student-presentation-award-kecs-fall-2026',
+    category: 'Awards',
+    date: 'November 18–20, 2026',
+    title: 'Jiwon Woo Wins Student Presentation Award at KECS Fall 2026',
+    excerpt: "Congratulations to Jiwon Woo on receiving the Excellence Award (우수상) in the Student Presentation Competition at the Korean Electrochemical Society 2026 Fall Meeting (ICC Jeju) for 'Investigating the Role of PTFE Fibrillation in Translating Processing Conditions into Dry Electrode Structure and Performance for Lithium-Ion Batteries.'",
+    photos: [{ src: awardsJiwonWooKecsFall2026, fit: 'contain' }],
+  },
   {
     id: 10,
     slug: 'kecs-fall-meeting-2026',
