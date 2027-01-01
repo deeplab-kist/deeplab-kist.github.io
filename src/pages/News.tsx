@@ -5,7 +5,7 @@ import { NEWS, newsBadge } from '../data'
 import HeroPattern from '../components/HeroPattern'
 
 const CATEGORIES = ['All', 'Research', 'Awards', 'Lab life']
-const PAGE_SIZE = 9
+const PAGE_SIZE = 12
 
 function PageHeader() {
   return (
@@ -34,7 +34,7 @@ function NewsGrid({ items }: { items: typeof NEWS }) {
   return (
     <div
       ref={ref}
-      className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 transition-all duration-700 ${
+      className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 transition-all duration-700 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
     >
@@ -47,7 +47,7 @@ function NewsGrid({ items }: { items: typeof NEWS }) {
             className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer"
           >
             {/* Photo */}
-            <div className="relative h-56 bg-gray-100 overflow-hidden">
+            <div className="relative h-48 bg-gray-100 overflow-hidden">
               {item.photos[0] ? (
                 <img
                   src={item.photos[0].src}
